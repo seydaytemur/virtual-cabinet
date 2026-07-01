@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Cabinet - Admin Panel</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Virtual Cabinet</div>
+      <nav>
+        <button class="nav-btn" data-page="status" onclick="showPage('status')">Anlık Durum</button>
+        <button class="nav-btn" data-page="devices" onclick="showPage('devices')">Cihazlar</button>
+        <button class="nav-btn" data-page="users" onclick="showPage('users')">Kullanıcılar</button>
+        <button class="nav-btn" data-page="reports" onclick="showPage('reports')">Raporlar</button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <!-- ANLIK DURUM -->
+      <section id="page-status" class="page active">
+        <h1>Anlık Durum</h1>
+        <div class="stat-cards">
+          <div class="card">
+            <div class="card-label">Toplam Cihaz</div>
+            <div class="card-value" id="stat-total">—</div>
+          </div>
+          <div class="card green">
+            <div class="card-label">Şarjda / Müsait</div>
+            <div class="card-value" id="stat-charging">—</div>
+          </div>
+          <div class="card orange">
+            <div class="card-label">Dışarıda</div>
+            <div class="card-value" id="stat-out">—</div>
+          </div>
+        </div>
+        <table id="status-table">
+          <thead>
+            <tr>
+              <th>Seri No</th>
+              <th>Etiket</th>
+              <th>Durum</th>
+              <th>Atanan Kullanıcı</th>
+              <th>Alış Zamanı</th>
+            </tr>
+          </thead>
+          <tbody id="status-tbody"></tbody>
+        </table>
+      </section>
+
+      <!-- CİHAZ YÖNETİMİ -->
+      <section id="page-devices" class="page">
+        <h1>Cihaz Yönetimi</h1>
+        <div class="form-box">
+          <h2>Yeni Cihaz Ekle</h2>
+          <div class="form-row">
+            <input type="text" id="dev-serial" placeholder="Seri Numarası (barkod okutun veya yazın)" onkeydown="if(event.key==='Enter') createDevice()" autofocus />
+            <input type="text" id="dev-label" placeholder="Etiket (örn. Terminal-01)" onkeydown="if(event.key==='Enter') createDevice()" />
+            <button onclick="createDevice()">Ekle</button>
+          </div>
+          <div id="dev-msg" class="msg"></div>
+        </div>
+        <table id="devices-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Seri No</th>
+              <th>Etiket</th>
+              <th>Durum</th>
+              <th>İşlem</th>
+            </tr>
+          </thead>
+          <tbody id="devices-tbody"></tbody>
+        </table>
+      </section>
+
+      <!-- KULLANICI YÖNETİMİ -->
+      <section id="page-users" class="page">
+        <h1>Kullanıcı Yönetimi</h1>
+        <div class="form-box">
+          <h2>Yeni Kullanıcı Ekle</h2>
+          <div class="form-row">
+            <input type="text" id="usr-userid" placeholder="Kullanıcı ID" />
+            <input type="text" id="usr-fullname" placeholder="Ad Soyad" />
+            <input type="password" id="usr-password" placeholder="Şifre" />
+            <button onclick="createUser()">Ekle</button>
+          </div>
+          <div id="usr-msg" class="msg"></div>
+        </div>
+        <table id="users-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Kullanıcı ID</th>
+              <th>Ad Soyad</th>
+              <th>Durum</th>
+              <th>İşlem</th>
+            </tr>
+          </thead>
+          <tbody id="users-tbody"></tbody>
+        </table>
+      </section>
+
+      <!-- RAPORLAR -->
+      <section id="page-reports" class="page">
+        <h1>Oturum Raporları</h1>
+        <div class="form-box">
+          <div class="form-row">
+            <label>Başlangıç: <input type="date" id="rep-from" /></label>
+            <label>Bitiş: <input type="date" id="rep-to" /></label>
+            <button onclick="loadReport()">Getir</button>
+            <button onclick="exportReport()">CSV İndir</button>
+          </div>
+        </div>
+        <table id="reports-table">
+          <thead>
+            <tr>
+              <th>Cihaz</th>
+              <th>Kullanıcı</th>
+              <th>Alış</th>
+              <th>İade</th>
+              <th>Süre (dk)</th>
+              <th>İade Tipi</th>
+            </tr>
+          </thead>
+          <tbody id="reports-tbody"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

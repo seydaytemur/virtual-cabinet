@@ -1,0 +1,25 @@
+# --- Backend (Python) ---
+backend/__pycache__/
+backend/**/__pycache__/
+*.pyc
+backend/.env
+backend/virtual_cabinet.db
+backend/venv/
+backend/.venv/
+
+# --- Android ---
+android/.gradle/
+android/.idea/
+android/.kotlin/
+android/local.properties
+android/*/build/
+android/build/
+android/app/build/
+*.iml
+
+# --- Root IDE ---
+.idea/
+
+# --- OS ---
+.DS_Store
+Thumbs.db
