@@ -1,6 +1,17 @@
 # Virtual Cabinet
 
-Fiziksel kilit/RFID mekanizması olmadan çalışan, tamamen yazılım tabanlı el terminali (Zebra Android cihazları) takip ve yönetim sistemi. Local ağda çalışır, internet bağlantısı gerektirmez.
+Şirket içi el terminallerinin (Zebra Android cihazları) fiziksel bir kilit/RFID dolabı olmadan, tamamen yazılım tabanlı olarak takip edilmesini sağlayan sistem. Local ağda çalışır, internet bağlantısı gerektirmez.
+
+## Hangi sorunu çözüyor
+
+Sahada çalışanlara zimmetlenen el terminallerinin hangisinin kullanımda, hangisinin şarjda/müsait olduğunu takip etmek elle (kağıt, sözlü iletişim) yapıldığında karışıklığa ve kayıp/karışan cihazlara yol açar. Virtual Cabinet bu süreci otomatikleştirir:
+
+- Çalışan bir terminali eline aldığında, terminale kendi kullanıcı bilgileriyle giriş yapar; bu cihaz o an itibarıyla "dışarıda" olarak işaretlenir.
+- Terminal şarj soketine takıldığında otomatik olarak oturum kapanır, cihaz "müsait" duruma döner — çalışanın ayrıca "çıkış yap" demesine gerek kalmaz.
+- Yöneticiler admin panelinden anlık olarak hangi cihazın müsait, hangisinin sahada/dışarıda olduğunu görebilir.
+- Bir cihaz local ağa bağlanamıyorsa veya beklenenden uzun süredir haber alınamıyorsa, admin panelinde "bağlantısı kopmuş / ulaşılamıyor" olarak işaretlenir — böylece yönetici hangi terminalin fiziksel olarak kayıp ya da arızalı olabileceğini fark edebilir.
+- Gün/vardiya sonunda, hangi cihazın kim tarafından ne zaman alınıp ne zaman iade edildiğine dair raporlar alınabilir.
+
 
 ## Bileşenler
 
@@ -18,10 +29,6 @@ pip install -r requirements.txt
 cp .env.example .env
 uvicorn main:app --reload
 ```
-
-## Frontend
-
-`frontend/index.html` dosyasını backend'in servis ettiği veya doğrudan bir tarayıcıda açarak admin paneline erişilebilir.
 
 ## Android
 
