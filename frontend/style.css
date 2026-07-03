@@ -133,6 +133,45 @@ td {
 tr:last-child td { border-bottom: none; }
 tr:hover td { background: #f9f9fb; }
 
+tr.row-inactive td { color: #aaa; background: #fafafa; }
+tr.row-inactive:hover td { background: #f4f4f4; }
+
+/* TOGGLE ROW */
+.toggle-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: #666;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* PAGINATION */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: #666;
+}
+
+.pagination button {
+  padding: 6px 14px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.pagination button:hover:not(:disabled) { background: #f0f2f5; }
+.pagination button:disabled { color: #ccc; cursor: not-allowed; }
+
 /* BADGES */
 .badge {
   display: inline-block;

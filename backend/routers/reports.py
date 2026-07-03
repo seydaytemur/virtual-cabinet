@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from database import get_db
 from models.session import Session as DeviceSession
-from schemas.session import SessionOut
+from schemas.session import PaginatedSessions, SessionOut
 
 router = APIRouter(prefix="/api/reports", tags=["reports"])
 
@@ -32,7 +32,7 @@ def _build_session_out(s: DeviceSession) -> SessionOut:
     )
 
 
-def _query_sessions(db: Session, from_dt: datetime, to_dt: datetime) -> list[DeviceSession]:
+def _sessions_query(db: Session, from_dt: datetime, to_dt: datetime):
     # SQLite naive datetime saklar, timezone bilgisini strip ediyoruz
     from_naive = from_dt.replace(tzinfo=None)
     to_naive = to_dt.replace(tzinfo=None)
@@ -41,18 +41,26 @@ def _query_sessions(db: Session, from_dt: datetime, to_dt: datetime) -> list[Dev
         .filter(DeviceSession.checked_out_at >= from_naive)
         .filter(DeviceSession.checked_out_at <= to_naive)
         .order_by(DeviceSession.checked_out_at.desc())
-        .all()
     )
 
 
-@router.get("/sessions", response_model=list[SessionOut])
+@router.get("/sessions", response_model=PaginatedSessions)
 def get_sessions(
     from_date: datetime = Query(..., alias="from"),
     to_date: datetime = Query(..., alias="to"),
+    page: int = Query(1, ge=1),
+    page_size: int = Query(50, ge=1, le=200),
     db: Session = Depends(get_db),
 ):
-    sessions = _query_sessions(db, from_date, to_date)
-    return [_build_session_out(s) for s in sessions]
+    query = _sessions_query(db, from_date, to_date)
+    total = query.count()
+    sessions = query.offset((page - 1) * page_size).limit(page_size).all()
+    return PaginatedSessions(
+        items=[_build_session_out(s) for s in sessions],
+        total=total,
+        page=page,
+        page_size=page_size,
+    )
 
 
 @router.get("/export")
@@ -61,7 +69,7 @@ def export_sessions(
     to_date: datetime = Query(..., alias="to"),
     db: Session = Depends(get_db),
 ):
-    sessions = _query_sessions(db, from_date, to_date)
+    sessions = _sessions_query(db, from_date, to_date).all()
     rows = [_build_session_out(s) for s in sessions]
 
     output = io.StringIO()

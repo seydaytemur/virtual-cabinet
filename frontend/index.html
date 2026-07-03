@@ -62,6 +62,10 @@
           </div>
           <div id="dev-msg" class="msg"></div>
         </div>
+        <label class="toggle-row">
+          <input type="checkbox" id="dev-show-inactive" onchange="loadDevices()" />
+          Sadece pasife alınan cihazları göster
+        </label>
         <table id="devices-table">
           <thead>
             <tr>
@@ -89,6 +93,10 @@
           </div>
           <div id="usr-msg" class="msg"></div>
         </div>
+        <label class="toggle-row">
+          <input type="checkbox" id="usr-show-inactive" onchange="loadUsers()" />
+          Sadece pasife alınan kullanıcıları göster
+        </label>
         <table id="users-table">
           <thead>
             <tr>
@@ -127,6 +135,7 @@
           </thead>
           <tbody id="reports-tbody"></tbody>
         </table>
+        <div id="reports-pagination" class="pagination"></div>
       </section>
     </main>
   </div>

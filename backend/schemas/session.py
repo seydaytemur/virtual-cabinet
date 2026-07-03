@@ -48,3 +48,10 @@ class SessionOut(BaseModel):
     duration_minutes: int | None = None
 
     model_config = {"from_attributes": True}
+
+
+class PaginatedSessions(BaseModel):
+    items: list[SessionOut]
+    total: int
+    page: int
+    page_size: int

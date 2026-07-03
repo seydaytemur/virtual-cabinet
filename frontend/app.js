@@ -57,9 +57,18 @@ async function loadDevices() {
   const data = await get('/api/admin/devices');
   if (!data) return;
 
+  const showInactive = document.getElementById('dev-show-inactive').checked;
+  const rows = showInactive ? data.filter(d => d.status === 'INACTIVE') : data.filter(d => d.status !== 'INACTIVE');
+
   const tbody = document.getElementById('devices-tbody');
-  tbody.innerHTML = data.map(d => `
-    <tr>
+  if (rows.length === 0) {
+    const emptyText = showInactive ? 'Pasife alınan cihaz bulunmamaktadır.' : 'Aktif cihaz bulunmamaktadır.';
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#aaa">${emptyText}</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = rows.map(d => `
+    <tr class="${d.status === 'INACTIVE' ? 'row-inactive' : ''}">
       <td>${d.id}</td>
       <td>${d.serial_number}</td>
       <td>${d.label || '—'}</td>
@@ -109,9 +118,18 @@ async function loadUsers() {
   const data = await get('/api/admin/users');
   if (!data) return;
 
+  const showInactive = document.getElementById('usr-show-inactive').checked;
+  const rows = showInactive ? data.filter(u => !u.is_active) : data.filter(u => u.is_active);
+
   const tbody = document.getElementById('users-tbody');
-  tbody.innerHTML = data.map(u => `
-    <tr>
+  if (rows.length === 0) {
+    const emptyText = showInactive ? 'Pasife alınan kullanıcı bulunmamaktadır.' : 'Aktif kullanıcı bulunmamaktadır.';
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#aaa">${emptyText}</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = rows.map(u => `
+    <tr class="${u.is_active ? '' : 'row-inactive'}">
       <td>${u.id}</td>
       <td>${u.userid}</td>
       <td>${u.full_name}</td>
@@ -163,39 +181,61 @@ async function reactivateUser(id) {
 
 // --- RAPORLAR ---
 
+const REPORT_PAGE_SIZE = 50;
+let reportPage = 1;
+
 function initReportDates() {
   const today = new Date().toISOString().split('T')[0];
   const fromEl = document.getElementById('rep-from');
   const toEl = document.getElementById('rep-to');
   if (!fromEl.value) fromEl.value = today;
   if (!toEl.value) toEl.value = today;
-  loadReport();
+  loadReport(1);
 }
 
-async function loadReport() {
+async function loadReport(page = 1) {
   const from = document.getElementById('rep-from').value;
   const to = document.getElementById('rep-to').value;
   if (!from || !to) { alert('Tarih aralığı seçin.'); return; }
 
-  const data = await get(`/api/reports/sessions?from=${from}T00:00:00&to=${to}T23:59:59`);
+  reportPage = page;
+  const url = `/api/reports/sessions?from=${from}T00:00:00&to=${to}T23:59:59&page=${page}&page_size=${REPORT_PAGE_SIZE}`;
+  const data = await get(url);
   if (!data) return;
 
   const tbody = document.getElementById('reports-tbody');
-  if (data.length === 0) {
+  if (data.items.length === 0) {
     tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#aaa">Kayıt bulunamadı.</td></tr>';
+  } else {
+    tbody.innerHTML = data.items.map(s => `
+      <tr>
+        <td>${s.device_label || s.device_serial}</td>
+        <td>${s.user_full_name}</td>
+        <td>${formatDate(s.checked_out_at)}</td>
+        <td>${s.checked_in_at ? formatDate(s.checked_in_at) : '—'}</td>
+        <td>${s.duration_minutes ?? '—'}</td>
+        <td>${s.checkin_type === 'AUTO' ? 'Otomatik' : s.checkin_type === 'MANUAL' ? 'Manuel' : '—'}</td>
+      </tr>
+    `).join('');
+  }
+
+  renderReportPagination(data.total, data.page, data.page_size);
+}
+
+function renderReportPagination(total, page, pageSize) {
+  const el = document.getElementById('reports-pagination');
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+
+  if (total === 0) {
+    el.innerHTML = '';
     return;
   }
 
-  tbody.innerHTML = data.map(s => `
-    <tr>
-      <td>${s.device_label || s.device_serial}</td>
-      <td>${s.user_full_name}</td>
-      <td>${formatDate(s.checked_out_at)}</td>
-      <td>${s.checked_in_at ? formatDate(s.checked_in_at) : '—'}</td>
-      <td>${s.duration_minutes ?? '—'}</td>
-      <td>${s.checkin_type === 'AUTO' ? 'Otomatik' : s.checkin_type === 'MANUAL' ? 'Manuel' : '—'}</td>
-    </tr>
-  `).join('');
+  el.innerHTML = `
+    <button ${page <= 1 ? 'disabled' : ''} onclick="loadReport(${page - 1})">‹ Önceki</button>
+    <span>Sayfa ${page} / ${totalPages} — Toplam ${total} kayıt</span>
+    <button ${page >= totalPages ? 'disabled' : ''} onclick="loadReport(${page + 1})">Sonraki ›</button>
+  `;
 }
 
 async function exportReport() {
