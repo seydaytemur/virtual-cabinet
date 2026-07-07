@@ -79,7 +79,7 @@ def logout(request: LogoutRequest, db: Session) -> LogoutResponse:
 
     from datetime import datetime
     active.checked_in_at = datetime.now()
-    active.checkin_type = request.checkin_type
+    active.checkin_type = CheckType.AUTO
     device.status = DeviceStatus.CHARGING
     db.commit()
 

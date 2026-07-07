@@ -20,7 +20,6 @@ class LoginResponse(BaseModel):
 
 class LogoutRequest(BaseModel):
     device_serial: str
-    checkin_type: CheckType = CheckType.MANUAL
 
 
 class LogoutResponse(BaseModel):

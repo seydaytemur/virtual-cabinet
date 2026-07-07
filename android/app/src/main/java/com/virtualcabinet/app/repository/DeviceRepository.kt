@@ -67,18 +67,9 @@ class DeviceRepository(private val context: Context) {
         return response
     }
 
-    suspend fun logout(): LogoutResponse {
-        val serial = getDeviceSerial()
-        val response = api.logout(LogoutRequest(serial, "MANUAL"))
-        if (response.success) {
-            SessionManager.clearSession(context)
-        }
-        return response
-    }
-
     suspend fun autoLogout(): LogoutResponse {
         val serial = getDeviceSerial()
-        val response = api.logout(LogoutRequest(serial, "AUTO"))
+        val response = api.logout(LogoutRequest(serial))
         if (response.success) {
             SessionManager.clearSession(context)
         }

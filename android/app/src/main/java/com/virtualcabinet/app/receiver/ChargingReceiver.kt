@@ -29,7 +29,7 @@ class ChargingReceiver : BroadcastReceiver() {
                 if (SessionManager.hasActiveSession(context)) {
                     CoroutineScope(Dispatchers.IO).launch {
                         try {
-                            RetrofitClient.api.logout(LogoutRequest(serial, "AUTO"))
+                            RetrofitClient.api.logout(LogoutRequest(serial))
                             SessionManager.clearSession(context)
                         } catch (e: Exception) {
                             android.util.Log.e("VirtualCabinet", "Auto logout hatası: ${e.message}")
