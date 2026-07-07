@@ -106,7 +106,7 @@ def heartbeat(serial_number: str, db: Session) -> dict:
 
 
 def check_unreachable_devices(db: Session):
-    threshold = datetime.now() - timedelta(minutes=3)
+    threshold = datetime.now() - timedelta(minutes=2)
     devices = db.query(Device).filter(
         Device.status == DeviceStatus.OUT,
         Device.last_heartbeat != None,  # noqa: E711
