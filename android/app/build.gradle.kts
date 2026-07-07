@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -60,6 +61,7 @@ dependencies {
 
     // Coroutines
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.8.0")
 
     // ViewModel + LiveData
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.0")
@@ -69,4 +71,12 @@ dependencies {
 
     // WorkManager — offline kuyruk
     implementation("androidx.work:work-runtime-ktx:2.9.0")
+
+    // Room — local konum kuyruğu
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
+
+    // Konum servisi (Google Play Services, API key gerektirmez)
+    implementation(libs.play.services.location)
 }

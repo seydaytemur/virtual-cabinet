@@ -3,7 +3,8 @@ from sqlalchemy.orm import Session
 
 from database import get_db
 from schemas.device import DeviceRegisterRequest, DeviceRegisterResponse
-from services import device_service
+from schemas.device_location import DeviceLocationBatchRequest, DeviceLocationOut
+from services import device_service, location_service
 
 router = APIRouter(prefix="/api/devices", tags=["devices"])
 
@@ -26,3 +27,13 @@ def get_device_status(db: Session = Depends(get_db)):
 @router.post("/unplugged")
 def device_unplugged(request: DeviceRegisterRequest, db: Session = Depends(get_db)):
     return device_service.set_device_out(request.serial_number, db)
+
+
+@router.post("/locations")
+def add_locations(request: DeviceLocationBatchRequest, db: Session = Depends(get_db)):
+    return location_service.add_locations(request, db)
+
+
+@router.get("/locations/latest", response_model=list[DeviceLocationOut])
+def get_latest_locations(db: Session = Depends(get_db)):
+    return location_service.get_latest_locations(db)

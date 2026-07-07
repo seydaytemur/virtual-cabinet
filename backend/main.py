@@ -51,6 +51,7 @@ app.mount("/static", StaticFiles(directory=str(FRONTEND_DIR)), name="static")
 # Panel sayfaları — hepsini index.html'e yönlendir
 @app.get("/")
 @app.get("/status")
+@app.get("/map")
 @app.get("/devices")
 @app.get("/users")
 @app.get("/reports")

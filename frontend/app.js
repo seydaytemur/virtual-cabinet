@@ -13,6 +13,7 @@ function showPage(name) {
   history.pushState(null, '', '/' + name);
 
   if (name === 'status') loadStatus();
+  if (name === 'map') loadMap();
   if (name === 'devices') loadDevices();
   if (name === 'users') loadUsers();
   if (name === 'reports') initReportDates();
@@ -50,6 +51,70 @@ setInterval(() => {
     loadStatus();
   }
 }, 5000);
+
+// --- HARİTA ---
+
+let deviceMap = null;
+const deviceMarkers = {};
+const STALE_THRESHOLD_MS = 30 * 60 * 1000; // 30 dakika
+
+function ensureMapInitialized() {
+  if (deviceMap) return;
+  deviceMap = L.map('device-map').setView([41.015137, 28.979530], 6);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    attribution: '© OpenStreetMap katkıda bulunanları © CARTO',
+    subdomains: 'abcd',
+    maxZoom: 19,
+  }).addTo(deviceMap);
+}
+
+async function loadMap() {
+  ensureMapInitialized();
+
+  const data = await get('/api/devices/locations/latest');
+  if (!data) return;
+
+  const seenDeviceIds = new Set();
+
+  data.forEach(loc => {
+    seenDeviceIds.add(loc.device_id);
+    const isStale = (Date.now() - new Date(loc.recorded_at).getTime()) > STALE_THRESHOLD_MS;
+    const label = loc.label || loc.serial_number;
+    const popupText = `<b>${label}</b><br>${formatDate(loc.recorded_at)}${isStale ? ' (bayat)' : ''}`;
+
+    if (deviceMarkers[loc.device_id]) {
+      deviceMarkers[loc.device_id].setLatLng([loc.latitude, loc.longitude]);
+      deviceMarkers[loc.device_id].setIcon(markerIcon(isStale));
+      deviceMarkers[loc.device_id].getPopup().setContent(popupText);
+    } else {
+      const marker = L.marker([loc.latitude, loc.longitude], { icon: markerIcon(isStale) })
+        .addTo(deviceMap)
+        .bindPopup(popupText);
+      deviceMarkers[loc.device_id] = marker;
+    }
+  });
+
+  // Artık konum listesinde olmayan cihazların marker'ını kaldır
+  Object.keys(deviceMarkers).forEach(id => {
+    if (!seenDeviceIds.has(Number(id))) {
+      deviceMap.removeLayer(deviceMarkers[id]);
+      delete deviceMarkers[id];
+    }
+  });
+
+  if (data.length > 0) {
+    const bounds = data.map(loc => [loc.latitude, loc.longitude]);
+    deviceMap.fitBounds(bounds, { padding: [30, 30], maxZoom: 15 });
+  }
+}
+
+function markerIcon(isStale) {
+  return L.divIcon({
+    className: '',
+    html: `<div class="map-marker ${isStale ? 'map-marker-stale' : 'map-marker-fresh'}"></div>`,
+    iconSize: [16, 16],
+  });
+}
 
 // --- CİHAZ YÖNETİMİ ---
 
@@ -296,6 +361,6 @@ function showMsg(el, text, success) {
 }
 
 // Sayfa yüklenince URL'deki path'e göre doğru sayfayı aç
-const validPages = ['status', 'devices', 'users', 'reports'];
+const validPages = ['status', 'map', 'devices', 'users', 'reports'];
 const path = window.location.pathname.replace('/', '');
 showPage(validPages.includes(path) ? path : 'status');

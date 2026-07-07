@@ -22,4 +22,7 @@ interface ApiService {
 
     @POST("api/devices/heartbeat")
     suspend fun heartbeat(@Body body: DeviceRegisterRequest): retrofit2.Response<Unit>
+
+    @POST("api/devices/locations")
+    suspend fun sendLocations(@Body body: DeviceLocationBatchRequest): DeviceLocationBatchResponse
 }

@@ -24,5 +24,5 @@ def get_db():
 
 
 def create_tables():
-    from models import device, user, session  # noqa: F401 — modellerin import edilmesi şart
+    from models import device, user, session, device_location  # noqa: F401 — modellerin import edilmesi şart
     Base.metadata.create_all(bind=engine)

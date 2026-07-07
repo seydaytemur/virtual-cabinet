@@ -11,6 +11,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import com.virtualcabinet.app.service.ChargingService
+import com.virtualcabinet.app.service.LocationService
 import com.virtualcabinet.app.ui.theme.VirtualCabinetTheme
 
 class MainActivity : ComponentActivity() {
@@ -20,6 +21,12 @@ class MainActivity : ComponentActivity() {
     ) {
         // İzin verilse de verilmese de uygulamayı başlat
         startApp()
+    }
+
+    private val requestLocationPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) {
+        startLocationService()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -43,10 +50,43 @@ class MainActivity : ComponentActivity() {
         val serviceIntent = Intent(this, ChargingService::class.java)
         startForegroundService(serviceIntent)
 
+        requestLocationPermissionsIfNeeded()
+
         setContent {
             VirtualCabinetTheme {
                 AppNavigation()
             }
         }
+    }
+
+    private fun requestLocationPermissionsIfNeeded() {
+        val fineGranted = ContextCompat.checkSelfPermission(
+            this, Manifest.permission.ACCESS_FINE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED
+
+        if (fineGranted) {
+            startLocationService()
+            return
+        }
+
+        requestLocationPermissionLauncher.launch(
+            arrayOf(
+                Manifest.permission.ACCESS_FINE_LOCATION,
+                Manifest.permission.ACCESS_COARSE_LOCATION,
+            )
+        )
+    }
+
+    private fun startLocationService() {
+        val hasCoarseOrFine = ContextCompat.checkSelfPermission(
+            this, Manifest.permission.ACCESS_FINE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED || ContextCompat.checkSelfPermission(
+            this, Manifest.permission.ACCESS_COARSE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED
+
+        if (!hasCoarseOrFine) return
+
+        val serviceIntent = Intent(this, LocationService::class.java)
+        startForegroundService(serviceIntent)
     }
 }

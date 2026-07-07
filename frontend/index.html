@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Virtual Cabinet - Admin Panel</title>
   <link rel="stylesheet" href="/static/style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 </head>
 <body>
   <div class="layout">
@@ -12,6 +13,7 @@
       <div class="sidebar-title">Virtual Cabinet</div>
       <nav>
         <button class="nav-btn" data-page="status" onclick="showPage('status')">Anlık Durum</button>
+        <button class="nav-btn" data-page="map" onclick="showPage('map')">Harita</button>
         <button class="nav-btn" data-page="devices" onclick="showPage('devices')">Cihazlar</button>
         <button class="nav-btn" data-page="users" onclick="showPage('users')">Kullanıcılar</button>
         <button class="nav-btn" data-page="reports" onclick="showPage('reports')">Raporlar</button>
@@ -48,6 +50,16 @@
           </thead>
           <tbody id="status-tbody"></tbody>
         </table>
+      </section>
+
+      <!-- HARİTA -->
+      <section id="page-map" class="page">
+        <h1>Cihaz Konumları</h1>
+        <div id="map-legend" class="map-legend">
+          <span><span class="dot dot-fresh"></span> Güncel (son 30 dk içinde)</span>
+          <span><span class="dot dot-stale"></span> Eski (30 dk +)</span>
+        </div>
+        <div id="device-map"></div>
       </section>
 
       <!-- CİHAZ YÖNETİMİ -->
@@ -140,6 +152,7 @@
     </main>
   </div>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="/static/app.js"></script>
 </body>
 </html>
