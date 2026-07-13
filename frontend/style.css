@@ -54,8 +54,46 @@ body {
 /* CONTENT */
 .content {
   margin-left: 220px;
-  padding: 32px;
+  padding: 32px 32px 96px;
   flex: 1;
+  position: relative;
+}
+
+.content-brand {
+  position: absolute;
+  top: 20px;
+  right: 32px;
+  z-index: 10;
+}
+
+.content-brand img {
+  height: 56px;
+  width: auto;
+  max-width: 200px;
+  object-fit: contain;
+  display: block;
+}
+
+/* FOOTER */
+.app-footer {
+  position: fixed;
+  left: 220px;
+  right: 0;
+  bottom: 0;
+  padding: 14px 32px;
+  display: flex;
+  justify-content: center;
+  background: #f0f2f5;
+  border-top: 1px solid #e0e0e6;
+  z-index: 20;
+}
+
+.app-footer img {
+  height: 48px;
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+  display: block;
 }
 
 .page { display: none; }
