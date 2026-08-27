@@ -31,6 +31,25 @@ cp .env.example .env
 uvicorn main:app --reload
 ```
 
-## Android
-
 `android/` klasörünü Android Studio ile açıp çalıştırın.
+
+## Ekran Görüntüleri
+
+### Admin Web Panel
+
+#### Anlık Durum
+![Anlık Durum](assets/anlik_durum.png)
+
+#### Cihaz Konumları (Harita)
+![Cihaz Konumları](assets/cihaz_konumlari.png)
+
+#### Oturum Raporları
+![Oturum Raporları](assets/oturum_raporlari.png)
+
+### Mobil Uygulama (Android)
+
+<p align="left">
+  <img src="assets/mobil_giris.png" width="30%" alt="Mobil Giriş" />
+  <img src="assets/mobil_teslim.png" width="30%" alt="Mobil Teslim" />
+</p>
+
