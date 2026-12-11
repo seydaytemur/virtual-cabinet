@@ -61,9 +61,9 @@ const STALE_THRESHOLD_MS = 30 * 60 * 1000; // 30 dakika
 function ensureMapInitialized() {
   if (deviceMap) return;
   deviceMap = L.map('device-map').setView([41.015137, 28.979530], 6);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-    attribution: '© OpenStreetMap katkıda bulunanları © CARTO',
-    subdomains: 'abcd',
+  // API anahtarı gerektirmez (CARTO karoları artık anahtar istiyor)
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıda bulunanları',
     maxZoom: 19,
   }).addTo(deviceMap);
 }
