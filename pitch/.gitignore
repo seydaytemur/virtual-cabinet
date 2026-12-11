@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+out/.browser-profile/
+out/preview/
+out/*.tmp.pdf

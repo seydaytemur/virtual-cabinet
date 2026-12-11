@@ -1,13 +1,12 @@
 import asyncio
 from contextlib import asynccontextmanager
-from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from config import APP_TITLE, APP_VERSION, HOST, PORT
+from config import APP_TITLE, APP_VERSION, FRONTEND_DIR, HOST, PORT
 from database import create_tables, SessionLocal
 from routers import admin, auth, devices, reports
 from services import device_service
@@ -44,8 +43,6 @@ app.include_router(devices.router)
 app.include_router(admin.router)
 app.include_router(reports.router)
 
-FRONTEND_DIR = Path(__file__).parent.parent / "frontend"
-
 app.mount("/static", StaticFiles(directory=str(FRONTEND_DIR)), name="static")
 
 # Panel sayfaları — hepsini index.html'e yönlendir
@@ -65,5 +62,6 @@ def health():
 
 
 if __name__ == "__main__":
+    import os
     import uvicorn
-    uvicorn.run("main:app", host=HOST, port=PORT, reload=True)
+    uvicorn.run("main:app", host=HOST, port=PORT, reload=bool(os.getenv("RELOAD")))

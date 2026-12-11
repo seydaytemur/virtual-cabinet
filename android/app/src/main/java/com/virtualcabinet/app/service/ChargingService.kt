@@ -45,7 +45,7 @@ class ChargingService : Service() {
                 val serial = SessionManager.getDeviceSerial(this@ChargingService)
                 if (!serial.isNullOrEmpty()) {
                     try {
-                        RetrofitClient.api.heartbeat(DeviceRegisterRequest(serial))
+                        RetrofitClient.getApi(this@ChargingService).heartbeat(DeviceRegisterRequest(serial))
                     } catch (e: Exception) {
                         android.util.Log.e("VirtualCabinet", "Heartbeat hatası: ${e.message}")
                     }
