@@ -26,3 +26,9 @@ Thumbs.db
 
 # --- Local notes ---
 proje.md
+
+# --- Installer ---
+installer/.venv/
+installer/build/
+installer/dist/
+installer/Output/

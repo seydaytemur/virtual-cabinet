@@ -31,6 +31,18 @@ cp .env.example .env
 uvicorn main:app --reload
 ```
 
+### Windows kurulumu (tek exe)
+
+Sunucu bilgisayarına kurmak için `installer\build.bat` çalıştırılır; `installer\Output\VirtualCabinetSetup.exe` oluşur. Derleme için Python ve Inno Setup 6 gerekir, kurulacak bilgisayarda hiçbir şey gerekmez.
+
+- Kurulum portu sorar (varsayılan **8420**) ve port doluysa uyarır. Sessiz kurulum: `VirtualCabinetSetup.exe /VERYSILENT /PORT=8420`
+- Backend ve admin paneli `VirtualCabinet` adlı Windows servisi olarak çalışır; bilgisayar açıldığında oturum açılmasını beklemeden başlar.
+- Veritabanı, ayarlar (`.env`) ve loglar `C:\ProgramData\VirtualCabinet` altındadır; güncellemede ve kaldırmada silinmez.
+- Portu sonradan değiştirmek için kurulumu yeniden çalıştırın (güvenlik duvarı kuralı da güncellenir).
+- El terminallerinde **Sunucu Ayarları** ekranına sunucunun IP adresi ve aynı port girilmelidir.
+
+## Android
+
 `android/` klasörünü Android Studio ile açıp çalıştırın.
 
 ## Ekran Görüntüleri
