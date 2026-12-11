@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Proje Sunumu</title>
+<style>
+@font-face{font-family:"Inter";src:url(fonts/Inter-Regular.ttf);font-weight:400}
+@font-face{font-family:"Inter";src:url(fonts/Inter-Medium.ttf);font-weight:500}
+@font-face{font-family:"Inter";src:url(fonts/Inter-Bold.ttf);font-weight:700}
+@font-face{font-family:"Inter";src:url(fonts/Inter-Black.ttf);font-weight:900}
+@font-face{font-family:"Inter Display";src:url(fonts/InterDisplay-Bold.ttf);font-weight:700}
+@font-face{font-family:"Inter Display";src:url(fonts/InterDisplay-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:"Inter Display";src:url(fonts/InterDisplay-Black.ttf);font-weight:900}
+
+/* =========================================================
+   DESIGN TOKENS — Swiss International: black / white / one red
+   ========================================================= */
+:root{
+  --fg:#000; --bg:#fff; --muted:#F2F2F2; --red:#FF3000;
+  --m:14mm; --gut:4mm;
+  --hair:.25mm; --rule:.5mm; --thick:1.4mm;
+}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:var(--bg);color:var(--fg);font-family:"Inter",sans-serif;font-size:8.5pt;line-height:1.42}
+
+/* ---------- page + 12-col grid ---------- */
+.page{
+  width:210mm;height:297mm;position:relative;overflow:hidden;break-after:page;
+  padding:var(--m);
+  display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);
+  --col:calc((182mm - 11*var(--gut))/12);
+}
+.row{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut)}
+
+/* ---------- type ---------- */
+.label{font-size:6.5pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.5}
+.red{color:var(--red)}
+.nw{white-space:nowrap}
+.mega{font-family:"Inter Display";font-weight:900;text-transform:uppercase;font-size:30mm;line-height:.86;letter-spacing:-.035em}
+.lede{font-size:12pt;font-weight:500;line-height:1.32;letter-spacing:-.005em}
+.h-xl{grid-column:1/-1;font-family:"Inter Display";font-weight:900;text-transform:uppercase;font-size:17mm;line-height:.86;letter-spacing:-.03em;margin-left:-.6mm}
+.h-xl > span{display:block}
+.h-xl > span + span{margin-top:.15em} /* room for the dot of a capital İ */
+.h-xl.ced > span + span{margin-top:.27em} /* line 1 has Ç or Ş: room for the cedilla */
+.h-l{font-family:"Inter Display";font-weight:900;text-transform:uppercase;font-size:19pt;line-height:1.02;letter-spacing:-.015em}
+.h-s{font-family:"Inter Display";font-weight:900;text-transform:uppercase;font-size:12.5pt;line-height:1;letter-spacing:-.005em}
+.numeral{font-family:"Inter Display";font-weight:900;font-size:34pt;line-height:.8;letter-spacing:-.03em}
+.lead{font-size:9.6pt;font-weight:500;line-height:1.36;margin-bottom:4mm}
+
+/* ---------- rules ---------- */
+.rule{grid-column:1/-1;background:var(--fg)}
+.rule.thick{height:var(--thick)}
+.rule.thin{height:var(--hair)}
+
+/* ---------- textures ---------- */
+.grid-bg{position:relative;background:var(--muted)}
+.grid-bg > svg.tex{position:absolute;inset:0;width:100%;height:100%}
+
+/* ---------- masthead + footer ---------- */
+.mast .m1{grid-column:1/span 6}
+.mast .m2{grid-column:7/span 3}
+.mast .m3{grid-column:10/span 3}
+.mast .num{color:var(--red);margin-right:3mm}
+.inner .rule.thick{margin-top:3mm}
+.foot{grid-column:1/-1;align-self:end;border-top:var(--hair) solid var(--fg);padding-top:2.5mm}
+.foot .f1{grid-column:1/span 4}
+.foot .f2{grid-column:5/span 4}
+.foot .f3{grid-column:12/span 1}
+
+/* =========================================================
+   COVER
+   ========================================================= */
+.cover{grid-template-rows:auto auto auto auto 1fr auto}
+.cover .masthead{align-items:start}
+.cover .logo{grid-column:1/span 3;height:11mm;width:auto;justify-self:start}
+.cover .mh-a{grid-column:7/span 3}
+.cover .mh-b{grid-column:10/span 3}
+.cover .rule.thick{margin-top:5mm}
+.cover .kicker{grid-column:1/-1;margin-top:9mm;display:flex;gap:4mm}
+.cover .mega{grid-column:1/-1;margin-top:3mm;margin-left:-1.2mm}
+.cover .mega span{display:block}
+.cover .mega .l2{margin-top:.075em}
+.cover .low{grid-column:1/-1;margin-top:7mm;margin-bottom:5mm;position:relative}
+.cover .lede{position:absolute;left:0;top:0;width:calc(var(--col)*6 + var(--gut)*5)}
+.cover .stage{position:absolute;left:calc(var(--col)*4 + var(--gut)*4);right:0;top:0;bottom:0}
+.cover .stage .panel{position:absolute;left:0;right:0;top:46%;bottom:0}
+.cover .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:100% 100%}
+.cover .pillars{position:absolute;left:0;top:46%;bottom:0;width:calc(var(--col)*4 + var(--gut)*3);list-style:none;display:flex;flex-direction:column;justify-content:space-between}
+.pillars li{border-top:var(--rule) solid var(--fg);padding:2.6mm 0 0}
+.pillars .n{font-family:"Inter Display";font-weight:800;font-size:9pt;color:var(--red);letter-spacing:.02em}
+.pillars h3{font-family:"Inter Display";font-weight:900;font-size:17pt;line-height:1;letter-spacing:-.01em;text-transform:uppercase;margin:1.2mm 0 1.6mm}
+.pillars p{font-size:8.2pt;line-height:1.4;max-width:52mm}
+
+/* =========================================================
+   STATEMENT PAGE — big headline, lede, three numbered points
+   ========================================================= */
+.statement{grid-template-rows:auto auto auto auto auto 1fr auto}
+.statement .h-xl{margin-top:9mm}
+.statement .lede{grid-column:1/span 7;margin-top:6mm}
+.trio{margin-top:10mm}
+.trio .pt{grid-column:span 4;border-top:var(--rule) solid var(--fg);padding-top:3mm}
+.trio .pt .h-s{margin:4mm 0 2mm}
+.trio .pt p{max-width:54mm}
+
+/* ---------- big stat (only with a real, sourced number) ---------- */
+.stat .v{font-family:"Inter Display";font-weight:900;font-size:46pt;line-height:.8;letter-spacing:-.04em;color:var(--red)}
+.stat p{margin-top:2.5mm}
+
+/* =========================================================
+   OVERVIEW — large drawing with leader callouts (.co) on both sides
+   ========================================================= */
+.overview{grid-column:1/-1;position:relative;margin-top:7mm;margin-bottom:5mm}
+.overview .panel{position:absolute;left:0;right:0;top:47%;bottom:0}
+.overview img.fig{position:absolute;top:0;height:100%;left:50%;transform:translateX(-50%)}
+.overview svg.leaders{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg.leaders{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none} /* any [data-key] box */
+.co{position:absolute;width:36mm;border-top:var(--hair) solid var(--fg);padding-top:1.8mm}
+.co.l{left:0}
+.co.r{right:0}
+.co .t{display:flex;gap:2mm;align-items:baseline}
+.co .n{font-family:"Inter Display";font-weight:800;font-size:8pt;color:var(--red)}
+.co .h{font-family:"Inter Display";font-weight:900;font-size:10.5pt;line-height:1.05;text-transform:uppercase}
+.co p{font-size:7.4pt;line-height:1.38;margin-top:1.2mm}
+.co.mark .h{color:var(--red);font-size:8pt;font-family:"Inter";font-weight:700;letter-spacing:.12em}
+.legend{position:absolute;left:0;bottom:0;width:36mm;list-style:none}
+.legend li{display:flex;align-items:center;gap:2.5mm;margin-top:1.6mm}
+.legend svg{width:9mm;height:2mm;flex:none}
+.dims{position:absolute;right:0;bottom:0;width:36mm;list-style:none}
+.dims li{border-top:var(--hair) solid var(--fg);padding:1.4mm 0 2.2mm}
+.dims .v{font-family:"Inter Display";font-weight:900;font-size:17pt;line-height:1;letter-spacing:-.02em}
+.dims .v small{font-size:8pt;font-weight:800;letter-spacing:0;margin-left:.8mm}
+
+/* =========================================================
+   STEPS — storyboard of 3–4 small drawings
+   ========================================================= */
+.steps{margin-top:9mm}
+.step{grid-column:span 3}
+.step .pic{position:relative;height:50mm}
+.step .pic img{position:absolute;inset:2.5mm;width:calc(100% - 5mm);height:calc(100% - 5mm);object-fit:contain}
+.step .cap{border-top:var(--rule) solid var(--fg);margin-top:3mm;padding-top:2.4mm}
+.step .t{display:flex;gap:2mm;align-items:baseline}
+.step .n{font-family:"Inter Display";font-weight:800;font-size:8pt;color:var(--red)}
+.step p{margin-top:1.6mm;font-size:8pt}
+
+/* ---------- table (log / ledger) ---------- */
+.ledger{grid-column:1/-1;margin-top:5mm;font-variant-numeric:tabular-nums}
+.ledger .tr{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);align-items:center;border-top:var(--hair) solid var(--fg);min-height:9.5mm}
+.ledger .tr.h{min-height:7mm}
+.ledger .tr:last-child{border-bottom:var(--rule) solid var(--fg)}
+.ledger .num{font-family:"Inter Display";font-weight:800;font-size:12pt;letter-spacing:-.01em}
+.ledger .tm{font-size:9pt;font-weight:500}
+.ledger .bad{color:var(--red)}
+.sq{display:inline-block;width:2mm;height:2mm;background:var(--red);margin-right:2mm;vertical-align:.1mm}
+.ok{display:inline-block;width:2mm;height:2mm;border:var(--hair) solid var(--fg);margin-right:2mm;vertical-align:.1mm}
+.note{grid-column:1/-1;margin-top:3mm;align-self:start}
+
+/* =========================================================
+   EQUIPMENT PAGE — two blocks (.blk), each: huge word + vendor tag,
+   spec list and a dimensioned drawing with pins
+   ========================================================= */
+.equip{grid-template-rows:auto auto 1fr 1fr auto}
+.blk{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);grid-template-rows:auto 1fr;min-height:0}
+.blk + .blk{border-top:var(--rule) solid var(--fg);padding-top:8mm;margin-top:6mm}
+.equip .rule.thick + .blk{margin-top:9mm}
+.blk:last-of-type{margin-bottom:5mm}
+.blk .bh{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:5mm}
+.blk .bh .word{font-family:"Inter Display";font-weight:900;text-transform:uppercase;font-size:19mm;line-height:.74;letter-spacing:-.035em;display:flex;align-items:flex-start;gap:3mm;padding-top:.2em}
+.blk .bh .word .n{font-size:9pt;letter-spacing:.02em;font-weight:800;color:var(--red);line-height:1}
+.blk .bh .tag{text-align:left}
+.blk .col-l{grid-column:1/span 4}
+.blk .fig-r{grid-column:5/span 8}
+.blk .fig-l{grid-column:1/span 7}
+.blk .col-r{grid-column:8/span 5}
+.figbox{position:relative;min-height:0}
+.figbox img.fig{position:absolute;top:0;height:100%;max-width:100%;object-fit:contain}
+.figbox.r img.fig{right:0}
+.figbox.l img.fig{left:0}
+.figbox.c img.fig{left:50%;transform:translateX(-50%)}
+.pin{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+.pin.dim{background:var(--bg);padding:.3mm 1.2mm;font-family:"Inter Display";font-weight:800;font-size:8.5pt;color:var(--red);letter-spacing:.01em}
+.pin.dim small{font-size:6.5pt;margin-left:.5mm}
+.pin.nm{background:var(--bg);padding:.2mm 1mm}
+.pin.mk,.mk-key{width:4.2mm;height:4.2mm;display:inline-flex;align-items:center;justify-content:center;background:var(--fg);color:#fff;font-family:"Inter Display";font-weight:800;font-size:7pt;line-height:1}
+.pin.mk.in,.mk-key.in{background:var(--red)}
+.specs{list-style:none}
+.specs li{border-top:var(--hair) solid var(--fg);padding:1.3mm 0 1.5mm}
+.specs li:last-child{border-bottom:var(--hair) solid var(--fg)}
+.specs .k{display:block;font-size:6pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.4}
+.specs .v{display:block;font-size:8.4pt;font-weight:500;line-height:1.3;margin-top:.4mm}
+.keys{list-style:none;margin-top:4mm}
+.keys li{display:grid;grid-template-columns:6.5mm 1fr;align-items:start;padding:1mm 0}
+.keys .v{font-size:8.2pt;line-height:1.3}
+.keys .v b{font-weight:700}
+.benefits{list-style:none;margin-top:3.5mm}
+.benefits li{font-size:7.8pt;line-height:1.38;padding:1.4mm 0;border-top:var(--hair) solid var(--fg)}
+.benefits li b{font-weight:700}
+.side-note{margin-top:4mm;font-size:7.6pt;line-height:1.38}
+.kit{list-style:none;margin-top:3.5mm}
+.kit li{display:grid;grid-template-columns:36mm 1fr;gap:3mm;padding:1.1mm 0;border-top:var(--hair) solid var(--fg);font-size:7.8pt;line-height:1.3}
+.kit li:last-child{border-bottom:var(--hair) solid var(--fg)}
+.kit .code{font-weight:700;letter-spacing:.04em}
+.feat{list-style:none}
+.feat li{display:grid;grid-template-columns:6.5mm 1fr;padding:1.5mm 0 1.7mm;border-top:var(--hair) solid var(--fg)}
+.feat li:last-child{border-bottom:var(--hair) solid var(--fg)}
+.feat b{display:block;font-family:"Inter Display";font-weight:900;text-transform:uppercase;font-size:8.5pt;letter-spacing:0;margin-bottom:.5mm}
+.feat .v{font-size:7.5pt;line-height:1.36}
+
+/* =========================================================
+   CLOSING — comparison, next steps, (video), logo + contact
+   ========================================================= */
+.closing{grid-template-rows:auto auto auto auto auto auto 1fr auto}
+.closing .h-xl{margin-top:9mm}
+.cmp{grid-column:1/-1;margin-top:10mm}
+.cmp .tr{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);border-top:var(--hair) solid var(--fg);padding:2.1mm 0 2.3mm;align-items:baseline}
+.cmp .tr:last-child{border-bottom:var(--rule) solid var(--fg)}
+.cmp .tr.h{border-top:var(--rule) solid var(--fg);padding:1.6mm 0}
+.cmp .k{grid-column:1/span 3;font-family:"Inter Display";font-weight:900;text-transform:uppercase;font-size:9pt}
+.cmp .a{grid-column:4/span 4;font-size:8.2pt;line-height:1.36}
+.cmp .b{grid-column:8/span 5;font-size:8.2pt;line-height:1.36;font-weight:700}
+.cmp .tr.h .a,.cmp .tr.h .b{font-weight:700}
+.cmp .tr.h .b .sq{vertical-align:.05mm}
+.next{margin-top:11mm}
+.next .lab{grid-column:1/-1;margin-bottom:3mm}
+.next .st{grid-column:span 4;border-top:var(--rule) solid var(--fg);padding-top:2.4mm}
+.next .st .t{display:flex;gap:2mm;align-items:baseline}
+.next .st .n{font-family:"Inter Display";font-weight:800;font-size:8pt;color:var(--red)}
+.next .st p{margin-top:1.4mm;font-size:8pt}
+.poc{margin-top:10mm}
+.poc .lab{grid-column:1/-1;margin-bottom:3mm}
+.poc a{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);align-items:center;border-top:var(--rule) solid var(--fg);border-bottom:var(--hair) solid var(--fg);padding:3mm 0;color:inherit;text-decoration:none}
+.poc .pl{grid-column:1/span 1;width:10mm;height:10mm;background:var(--red);position:relative}
+.poc .pl::after{content:"";position:absolute;left:3.8mm;top:2.9mm;border-left:3.4mm solid var(--bg);border-top:2.1mm solid transparent;border-bottom:2.1mm solid transparent}
+.poc .tx{grid-column:2/span 6}
+.poc .tx p{margin-top:1.2mm;font-size:8pt}
+.poc .url{grid-column:8/span 5;justify-self:end;font-size:9pt;font-weight:700}
+.contact{align-self:end;border-top:var(--thick) solid var(--fg);padding-top:7mm;margin-bottom:6mm;align-items:start}
+.contact .lg{grid-column:1/span 5}
+.contact .lg img{height:21mm;width:auto;display:block}
+.contact .lg .tagline{margin-top:5mm;font-family:"Inter Display";font-weight:900;text-transform:uppercase;font-size:13pt;line-height:1;letter-spacing:-.01em}
+.contact .info{grid-column:7/span 6;list-style:none}
+.contact .info li{display:grid;grid-template-columns:18mm 1fr;padding:1.2mm 0;border-top:var(--hair) solid var(--fg);font-size:8.2pt;line-height:1.38}
+.contact .info li:last-child{border-bottom:var(--hair) solid var(--fg)}
+.contact .info .cn{font-weight:700}
+.contact .info b{font-weight:700}
+
+/* =========================================================
+   PROJECT-SPECIFIC PAGE LAYOUTS BELOW
+   ========================================================= */
+</style>
+<script src="svg/demo_anchors.js"></script>
+</head>
+<body>
+
+<!-- ======================= 01 COVER ======================= -->
+<section class="page cover">
+  <header class="row masthead">
+    <img class="logo" src="assets/logo_luna_black.svg" alt="Luna Group">
+    <div class="mh-a label">[Sektör]<br>[Çözüm alanı]</div>
+    <div class="mh-b label">Proje sunumu<br>[Ay Yıl]</div>
+  </header>
+  <div class="rule thick"></div>
+
+  <p class="kicker label"><span class="red">00</span><span>[Ürün adı]</span></p>
+  <h1 class="mega"><span class="l1">[Satır bir.]</span><span class="l2 red">[Satır iki.]</span></h1>
+
+  <div class="low">
+    <p class="lede">[Tek cümlelik tanım: ne, kimin için, nasıl.]</p>
+    <div class="stage">
+      <div class="panel grid-bg"></div>
+      <img src="svg/demo.svg" alt="[Sistem çizimi]">
+    </div>
+    <ol class="pillars">
+      <li><span class="n">01</span><h3>[Fiil]</h3><p>[Açıklama.]</p></li>
+      <li><span class="n">02</span><h3>[Fiil]</h3><p>[Açıklama.]</p></li>
+      <li><span class="n">03</span><h3>[Fiil]</h3><p>[Açıklama.]</p></li>
+    </ol>
+  </div>
+
+  <footer class="row foot label">
+    <span class="f1">Luna Bilişim</span>
+    <span class="f3">01</span>
+  </footer>
+</section>
+
+<!-- ======================= 02 STATEMENT ======================= -->
+<section class="page inner statement">
+  <header class="row mast label">
+    <span class="m1"><span class="num">01</span>[Bölüm]</span>
+    <span class="m2">[Ürün adı]</span>
+    <span class="m3">Proje sunumu</span>
+  </header>
+  <div class="rule thick"></div>
+
+  <h2 class="h-xl"><span>[Büyük başlık]</span><span>[ikinci satır.]</span></h2>
+  <p class="lede">[Giriş paragrafı.]</p>
+
+  <div class="row trio">
+    <div class="pt"><div class="numeral">1</div><h3 class="h-s">[Başlık]</h3><p>[Metin.]</p></div>
+    <div class="pt"><div class="numeral">2</div><h3 class="h-s">[Başlık]</h3><p>[Metin.]</p></div>
+    <div class="pt"><div class="numeral">3</div><h3 class="h-s">[Başlık]</h3><p>[Metin.]</p></div>
+  </div>
+
+  <footer class="row foot label">
+    <span class="f1">Luna Bilişim</span>
+    <span class="f3">02</span>
+  </footer>
+</section>
+
+<!-- ======================= 03 EQUIPMENT ======================= -->
+<section class="page inner equip">
+  <header class="row mast label">
+    <span class="m1"><span class="num">02</span>[Bileşenler]</span>
+    <span class="m2">[Ürün adı]</span>
+    <span class="m3">Proje sunumu</span>
+  </header>
+  <div class="rule thick"></div>
+
+  <div class="blk">
+    <div class="bh">
+      <div class="word"><span class="n">01</span>[Cihaz]</div>
+      <div class="tag label">[Marka]<br>[Model]</div>
+    </div>
+    <div class="col-l">
+      <ul class="specs">
+        <li><span class="k">[Özellik]</span><span class="v">[Değer — kaynaktan]</span></li>
+        <li><span class="k">[Özellik]</span><span class="v">[Değer — kaynaktan]</span></li>
+      </ul>
+      <ul class="benefits">
+        <li><b>[Fayda]:</b> [açıklama, uydurma rakam yok].</li>
+      </ul>
+    </div>
+    <div class="figbox r fig-r" data-key="demo">
+      <img class="fig" src="svg/demo.svg" alt="[Cihaz çizimi]">
+      <span class="pin dim" data-anchor="w">200<small>mm</small></span>
+      <span class="pin dim" data-anchor="h">200<small>mm</small></span>
+      <span class="pin nm label" data-anchor="name">[Model]</span>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="bh">
+      <div class="word"><span class="n">02</span>[Cihaz]</div>
+      <div class="tag label">[Marka]<br>[Model]</div>
+    </div>
+    <div class="figbox l fig-l"></div>
+    <div class="col-r">
+      <p class="lead">[Kısa açıklama.]</p>
+      <ul class="keys">
+        <li><span class="mk-key in">A</span><span class="v"><b>[Parça]</b> — [konum]</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <footer class="row foot label">
+    <span class="f1">Luna Bilişim</span>
+    <span class="f3">03</span>
+  </footer>
+</section>
+
+<!-- ======================= 04 CLOSING ======================= -->
+<section class="page inner closing">
+  <header class="row mast label">
+    <span class="m1"><span class="num">03</span>Kapanış</span>
+    <span class="m2">[Ürün adı]</span>
+    <span class="m3">Proje sunumu</span>
+  </header>
+  <div class="rule thick"></div>
+
+  <h2 class="h-xl"><span>[Bugünden]</span><span>[yarına.]</span></h2>
+
+  <div class="cmp">
+    <div class="tr h label"><span class="k"></span><span class="a">Bugün</span><span class="b"><span class="sq"></span>[Ürün adı]</span></div>
+    <div class="tr"><span class="k">[Konu]</span><span class="a">[Bugünkü durum.]</span><span class="b">[Sistemle.]</span></div>
+  </div>
+
+  <div class="row next">
+    <div class="lab label">Sonraki adımlar</div>
+    <div class="st"><div class="t"><span class="n">01</span><span class="h-s">Keşif</span></div><p>[Metin.]</p></div>
+    <div class="st"><div class="t"><span class="n">02</span><span class="h-s">Pilot</span></div><p>[Metin.]</p></div>
+    <div class="st"><div class="t"><span class="n">03</span><span class="h-s">Devreye alma</span></div><p>[Metin.]</p></div>
+  </div>
+
+  <!-- optional: video band. Keep the URL in original case (IDs are case-sensitive).
+  <div class="row poc">
+    <div class="lab label">PoC videosu</div>
+    <a href="https://...">
+      <span class="pl"></span>
+      <span class="tx"><span class="h-s">Sistemi çalışırken izleyin.</span><p>[Videonun gerçek başlığına göre açıklama.]</p></span>
+      <span class="url">[kısa url] <span class="red">→</span></span>
+    </a>
+  </div>
+  -->
+
+  <div class="row contact">
+    <div class="lg">
+      <img src="assets/logo_luna_black.svg" alt="Luna Group">
+      <div class="tagline">[Slogan satır 1.]<br><span class="red">[Satır 2.]</span></div>
+    </div>
+    <ul class="info">
+      <li><span class="label">Firma</span><span class="cn">Luna Bilişim Teknolojileri San. ve Tic. A.Ş.</span></li>
+      <li><span class="label">Adres</span><span>Girne Mah. Girne Cad. No: 117-121, Omega Deniz Plaza D.17, 34852 Maltepe / İstanbul</span></li>
+      <li><span class="label">Telefon</span><span>+90 216 415 73 27 · +90 216 489 30 68<br>+90 850 600 00 02</span></li>
+      <li><span class="label">E-posta</span><span><b>info@lunabilisim.com.tr</b></span></li>
+      <li><span class="label">Web</span><span><b>www.lunabilisim.com.tr</b></span></li>
+    </ul>
+  </div>
+
+  <footer class="row foot label">
+    <span class="f1">Luna Bilişim</span>
+    <span class="f3">04</span>
+  </footer>
+</section>
+
+<script>
+// Grid textures as real vector lines (print crisp, no raster tiles).
+document.querySelectorAll('.grid-bg').forEach(el => {
+  const mm = 96 / 25.4, step = 5 * mm;
+  const w = el.offsetWidth, h = el.offsetHeight;
+  let d = '';
+  for (let x = step; x < w; x += step) d += `M${x.toFixed(2)} 0V${h}`;
+  for (let y = step; y < h; y += step) d += `M0 ${y.toFixed(2)}H${w}`;
+  el.insertAdjacentHTML('afterbegin',
+    `<svg class="tex" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path d="${d}" stroke="#000" stroke-opacity=".07" stroke-width=".5" fill="none"/></svg>`);
+});
+
+// Anchored annotations. Anchor points come from cad/draw.py (projected 3D
+// points in SVG user units, svg/<key>_anchors.js). Inside a [data-key] box:
+//   .co  — callout; a leader runs from the end of its top rule to the anchor
+//   .pin — element centred on the anchor (dimension values, letter markers)
+function drawLeaders() {
+  const mm = 96 / 25.4;
+  document.querySelectorAll('[data-key]').forEach(ov => {
+    const A = (window.ANCHORS || {})[ov.dataset.key];
+    if (!A) return;
+    const img = ov.querySelector('img.fig'), svg = ov.querySelector('svg.leaders');
+    const o = ov.getBoundingClientRect(), r = img.getBoundingClientRect();
+    // the drawing inside the <img> box (object-fit: contain + object-position)
+    const k = Math.min(r.width / A.vb[2], r.height / A.vb[3]);
+    const pos = getComputedStyle(img).objectPosition.split(' ').map(v => v.endsWith('%') ? parseFloat(v) / 100 : 0.5);
+    const ox = r.left - o.left + (r.width - A.vb[2] * k) * pos[0];
+    const oy = r.top - o.top + (r.height - A.vb[3] * k) * (pos[1] ?? 0.5);
+    const at = name => {
+      const [ax, ay] = A.pts[name];
+      return [ox + (ax - A.vb[0]) * k, oy + (ay - A.vb[1]) * k];
+    };
+    // .pin[data-off="dx,dy"] (mm): the pin sits off the anchor, a short leader joins them
+    let out = '';
+    const dot = (x, y) => `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${(0.75 * mm).toFixed(2)}" fill="#000" stroke="#fff" stroke-width="${(0.3 * mm).toFixed(2)}"/>`;
+    const seg = (x0, y0, x1, y1) => `<path d="M${x0.toFixed(2)} ${y0.toFixed(2)}L${x1.toFixed(2)} ${y1.toFixed(2)}" stroke="#000" stroke-width="${(0.25 * mm).toFixed(3)}" fill="none"/>`;
+    ov.querySelectorAll('.pin[data-anchor]').forEach(p => {
+      let [px, py] = at(p.dataset.anchor);
+      if (p.dataset.off) {
+        const [dx, dy] = p.dataset.off.split(',').map(Number);
+        out += seg(px, py, px + dx * mm, py + dy * mm) + dot(px, py);
+        px += dx * mm; py += dy * mm;
+      }
+      p.style.left = `${px}px`;
+      p.style.top = `${py}px`;
+    });
+    if (!svg) return;
+    svg.setAttribute('viewBox', `0 0 ${o.width} ${o.height}`);
+    ov.querySelectorAll('.co[data-anchor]').forEach(co => {
+      const [px, py] = at(co.dataset.anchor);
+      const c = co.getBoundingClientRect();
+      const x0 = co.classList.contains('l') ? c.right - o.left : c.left - o.left;
+      const y0 = c.top - o.top + 0.125 * mm;
+      out += seg(x0, y0, px, py) + dot(px, py);
+    });
+    svg.innerHTML = out;
+  });
+}
+window.addEventListener('load', drawLeaders);
+</script>
+</body>
+</html>

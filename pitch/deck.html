@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Luna Virtual Cabinet · El terminali zimmet takibi</title>
+<style>
+@font-face{font-family:"Inter";src:url(fonts/Inter-Regular.ttf);font-weight:400}
+@font-face{font-family:"Inter";src:url(fonts/Inter-Medium.ttf);font-weight:500}
+@font-face{font-family:"Inter";src:url(fonts/Inter-Bold.ttf);font-weight:700}
+@font-face{font-family:"Inter";src:url(fonts/Inter-Black.ttf);font-weight:900}
+@font-face{font-family:"Inter Display";src:url(fonts/InterDisplay-Bold.ttf);font-weight:700}
+@font-face{font-family:"Inter Display";src:url(fonts/InterDisplay-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:"Inter Display";src:url(fonts/InterDisplay-Black.ttf);font-weight:900}
+
+/* =========================================================
+   DESIGN TOKENS — Swiss International: black / white / one red
+   ========================================================= */
+:root{
+  --fg:#000; --bg:#fff; --muted:#F2F2F2; --red:#FF3000;
+  --m:14mm; --gut:4mm;
+  --hair:.25mm; --rule:.5mm; --thick:1.4mm;
+}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:var(--bg);color:var(--fg);font-family:"Inter",sans-serif;font-size:8.5pt;line-height:1.42}
+
+/* ---------- page + 12-col grid ---------- */
+.page{
+  width:210mm;height:297mm;position:relative;overflow:hidden;break-after:page;
+  padding:var(--m);
+  display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);
+  --col:calc((182mm - 11*var(--gut))/12);
+}
+.row{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut)}
+
+/* ---------- type ---------- */
+.label{font-size:6.5pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.5}
+.red{color:var(--red)}
+.nw{white-space:nowrap}
+.mega{font-family:"Inter Display";font-weight:900;text-transform:uppercase;font-size:30mm;line-height:.86;letter-spacing:-.035em}
+.lede{font-size:12pt;font-weight:500;line-height:1.32;letter-spacing:-.005em}
+.h-xl{grid-column:1/-1;font-family:"Inter Display";font-weight:900;text-transform:uppercase;font-size:17mm;line-height:.86;letter-spacing:-.03em;margin-left:-.6mm}
+.h-xl > span{display:block}
+.h-xl > span + span{margin-top:.15em} /* room for the dot of a capital İ */
+.h-xl.ced > span + span{margin-top:.27em} /* line 1 has Ç or Ş: room for the cedilla */
+.h-l{font-family:"Inter Display";font-weight:900;text-transform:uppercase;font-size:19pt;line-height:1.02;letter-spacing:-.015em}
+.h-s{font-family:"Inter Display";font-weight:900;text-transform:uppercase;font-size:12.5pt;line-height:1;letter-spacing:-.005em}
+.numeral{font-family:"Inter Display";font-weight:900;font-size:34pt;line-height:.8;letter-spacing:-.03em}
+.lead{font-size:9.6pt;font-weight:500;line-height:1.36;margin-bottom:4mm}
+
+/* ---------- rules ---------- */
+.rule{grid-column:1/-1;background:var(--fg)}
+.rule.thick{height:var(--thick)}
+.rule.thin{height:var(--hair)}
+
+/* ---------- textures ---------- */
+.grid-bg{position:relative;background:var(--muted)}
+.grid-bg > svg.tex{position:absolute;inset:0;width:100%;height:100%}
+
+/* ---------- masthead + footer ---------- */
+.mast .m1{grid-column:1/span 6}
+.mast .m2{grid-column:7/span 3}
+.mast .m3{grid-column:10/span 3}
+.mast .num{color:var(--red);margin-right:3mm}
+.inner .rule.thick{margin-top:3mm}
+.foot{grid-column:1/-1;align-self:end;border-top:var(--hair) solid var(--fg);padding-top:2.5mm}
+.foot .f1{grid-column:1/span 4}
+.foot .f2{grid-column:5/span 4}
+.foot .f3{grid-column:12/span 1}
+
+/* =========================================================
+   COVER
+   ========================================================= */
+.cover{grid-template-rows:auto auto auto auto 1fr auto}
+.cover .masthead{align-items:start}
+.cover .logo{grid-column:1/span 3;height:11mm;width:auto;justify-self:start}
+.cover .mh-a{grid-column:7/span 3}
+.cover .mh-b{grid-column:10/span 3}
+.cover .rule.thick{margin-top:5mm}
+.cover .kicker{grid-column:1/-1;margin-top:9mm;display:flex;gap:4mm}
+.cover .mega{grid-column:1/-1;margin-top:3mm;margin-left:-1.2mm}
+.cover .mega span{display:block}
+.cover .mega .l2{margin-top:.075em}
+.cover .low{grid-column:1/-1;margin-top:7mm;margin-bottom:5mm;position:relative}
+.cover .lede{position:absolute;left:0;top:0;width:calc(var(--col)*6 + var(--gut)*5)}
+.cover .stage{position:absolute;left:calc(var(--col)*4 + var(--gut)*4);right:0;top:0;bottom:0}
+.cover .stage .panel{position:absolute;left:0;right:0;top:46%;bottom:0}
+.cover .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:100% 100%}
+.cover .pillars{position:absolute;left:0;top:46%;bottom:0;width:calc(var(--col)*4 + var(--gut)*3);list-style:none;display:flex;flex-direction:column;justify-content:space-between}
+.pillars li{border-top:var(--rule) solid var(--fg);padding:2.6mm 0 0}
+.pillars .n{font-family:"Inter Display";font-weight:800;font-size:9pt;color:var(--red);letter-spacing:.02em}
+.pillars h3{font-family:"Inter Display";font-weight:900;font-size:17pt;line-height:1;letter-spacing:-.01em;text-transform:uppercase;margin:1.2mm 0 1.6mm}
+.pillars p{font-size:8.2pt;line-height:1.4;max-width:52mm}
+
+/* =========================================================
+   STATEMENT PAGE — big headline, lede, three numbered points
+   ========================================================= */
+.statement{grid-template-rows:auto auto auto auto auto 1fr auto}
+.statement .h-xl{margin-top:9mm}
+.statement .lede{grid-column:1/span 7;margin-top:6mm}
+.trio{margin-top:10mm}
+.trio .pt{grid-column:span 4;border-top:var(--rule) solid var(--fg);padding-top:3mm}
+.trio .pt .h-s{margin:4mm 0 2mm}
+.trio .pt p{max-width:54mm}
+
+/* ---------- big stat (only with a real, sourced number) ---------- */
+.stat .v{font-family:"Inter Display";font-weight:900;font-size:46pt;line-height:.8;letter-spacing:-.04em;color:var(--red)}
+.stat p{margin-top:2.5mm}
+
+/* =========================================================
+   OVERVIEW — large drawing with leader callouts (.co) on both sides
+   ========================================================= */
+.overview{grid-column:1/-1;position:relative;margin-top:7mm;margin-bottom:5mm}
+.overview .panel{position:absolute;left:0;right:0;top:47%;bottom:0}
+.overview img.fig{position:absolute;top:0;height:100%;left:50%;transform:translateX(-50%)}
+.overview svg.leaders{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg.leaders{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none} /* any [data-key] box */
+.co{position:absolute;width:36mm;border-top:var(--hair) solid var(--fg);padding-top:1.8mm}
+.co.l{left:0}
+.co.r{right:0}
+.co .t{display:flex;gap:2mm;align-items:baseline}
+.co .n{font-family:"Inter Display";font-weight:800;font-size:8pt;color:var(--red)}
+.co .h{font-family:"Inter Display";font-weight:900;font-size:10.5pt;line-height:1.05;text-transform:uppercase}
+.co p{font-size:7.4pt;line-height:1.38;margin-top:1.2mm}
+.co.mark .h{color:var(--red);font-size:8pt;font-family:"Inter";font-weight:700;letter-spacing:.12em}
+.legend{position:absolute;left:0;bottom:0;width:36mm;list-style:none}
+.legend li{display:flex;align-items:center;gap:2.5mm;margin-top:1.6mm}
+.legend svg{width:9mm;height:2mm;flex:none}
+.dims{position:absolute;right:0;bottom:0;width:36mm;list-style:none}
+.dims li{border-top:var(--hair) solid var(--fg);padding:1.4mm 0 2.2mm}
+.dims .v{font-family:"Inter Display";font-weight:900;font-size:17pt;line-height:1;letter-spacing:-.02em}
+.dims .v small{font-size:8pt;font-weight:800;letter-spacing:0;margin-left:.8mm}
+
+/* =========================================================
+   STEPS — storyboard of 3–4 small drawings
+   ========================================================= */
+.steps{margin-top:9mm}
+.step{grid-column:span 3}
+.step .pic{position:relative;height:50mm}
+.step .pic img{position:absolute;inset:2.5mm;width:calc(100% - 5mm);height:calc(100% - 5mm);object-fit:contain}
+.step .cap{border-top:var(--rule) solid var(--fg);margin-top:3mm;padding-top:2.4mm}
+.step .t{display:flex;gap:2mm;align-items:baseline}
+.step .n{font-family:"Inter Display";font-weight:800;font-size:8pt;color:var(--red)}
+.step p{margin-top:1.6mm;font-size:8pt}
+
+/* ---------- table (log / ledger) ---------- */
+.ledger{grid-column:1/-1;margin-top:5mm;font-variant-numeric:tabular-nums}
+.ledger .tr{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);align-items:center;border-top:var(--hair) solid var(--fg);min-height:9.5mm}
+.ledger .tr.h{min-height:7mm}
+.ledger .tr:last-child{border-bottom:var(--rule) solid var(--fg)}
+.ledger .num{font-family:"Inter Display";font-weight:800;font-size:12pt;letter-spacing:-.01em}
+.ledger .tm{font-size:9pt;font-weight:500}
+.ledger .bad{color:var(--red)}
+.sq{display:inline-block;width:2mm;height:2mm;background:var(--red);margin-right:2mm;vertical-align:.1mm}
+.ok{display:inline-block;width:2mm;height:2mm;border:var(--hair) solid var(--fg);margin-right:2mm;vertical-align:.1mm}
+.note{grid-column:1/-1;margin-top:3mm;align-self:start}
+
+/* =========================================================
+   EQUIPMENT PAGE — two blocks (.blk), each: huge word + vendor tag,
+   spec list and a dimensioned drawing with pins
+   ========================================================= */
+.equip{grid-template-rows:auto auto 1fr 1fr auto}
+.blk{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);grid-template-rows:auto 1fr;min-height:0}
+.blk + .blk{border-top:var(--rule) solid var(--fg);padding-top:8mm;margin-top:6mm}
+.equip .rule.thick + .blk{margin-top:9mm}
+.blk:last-of-type{margin-bottom:5mm}
+.blk .bh{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:5mm}
+.blk .bh .word{font-family:"Inter Display";font-weight:900;text-transform:uppercase;font-size:19mm;line-height:.74;letter-spacing:-.035em;display:flex;align-items:flex-start;gap:3mm;padding-top:.2em}
+.blk .bh .word .n{font-size:9pt;letter-spacing:.02em;font-weight:800;color:var(--red);line-height:1}
+.blk .bh .tag{text-align:left}
+.blk .col-l{grid-column:1/span 4}
+.blk .fig-r{grid-column:5/span 8}
+.blk .fig-l{grid-column:1/span 7}
+.blk .col-r{grid-column:8/span 5}
+.figbox{position:relative;min-height:0}
+.figbox img.fig{position:absolute;top:0;height:100%;max-width:100%;object-fit:contain}
+.figbox.r img.fig{right:0}
+.figbox.l img.fig{left:0}
+.figbox.c img.fig{left:50%;transform:translateX(-50%)}
+.pin{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+.pin.dim{background:var(--bg);padding:.3mm 1.2mm;font-family:"Inter Display";font-weight:800;font-size:8.5pt;color:var(--red);letter-spacing:.01em}
+.pin.dim small{font-size:6.5pt;margin-left:.5mm}
+.pin.nm{background:var(--bg);padding:.2mm 1mm}
+.pin.mk,.mk-key{width:4.2mm;height:4.2mm;display:inline-flex;align-items:center;justify-content:center;background:var(--fg);color:#fff;font-family:"Inter Display";font-weight:800;font-size:7pt;line-height:1}
+.pin.mk.in,.mk-key.in{background:var(--red)}
+.specs{list-style:none}
+.specs li{border-top:var(--hair) solid var(--fg);padding:1.3mm 0 1.5mm}
+.specs li:last-child{border-bottom:var(--hair) solid var(--fg)}
+.specs .k{display:block;font-size:6pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.4}
+.specs .v{display:block;font-size:8.4pt;font-weight:500;line-height:1.3;margin-top:.4mm}
+.keys{list-style:none;margin-top:4mm}
+.keys li{display:grid;grid-template-columns:6.5mm 1fr;align-items:start;padding:1mm 0}
+.keys .v{font-size:8.2pt;line-height:1.3}
+.keys .v b{font-weight:700}
+.benefits{list-style:none;margin-top:3.5mm}
+.benefits li{font-size:7.8pt;line-height:1.38;padding:1.4mm 0;border-top:var(--hair) solid var(--fg)}
+.benefits li b{font-weight:700}
+.side-note{margin-top:4mm;font-size:7.6pt;line-height:1.38}
+.kit{list-style:none;margin-top:3.5mm}
+.kit li{display:grid;grid-template-columns:36mm 1fr;gap:3mm;padding:1.1mm 0;border-top:var(--hair) solid var(--fg);font-size:7.8pt;line-height:1.3}
+.kit li:last-child{border-bottom:var(--hair) solid var(--fg)}
+.kit .code{font-weight:700;letter-spacing:.04em}
+.feat{list-style:none}
+.feat li{display:grid;grid-template-columns:6.5mm 1fr;padding:1.5mm 0 1.7mm;border-top:var(--hair) solid var(--fg)}
+.feat li:last-child{border-bottom:var(--hair) solid var(--fg)}
+.feat b{display:block;font-family:"Inter Display";font-weight:900;text-transform:uppercase;font-size:8.5pt;letter-spacing:0;margin-bottom:.5mm}
+.feat .v{font-size:7.5pt;line-height:1.36}
+
+/* =========================================================
+   CLOSING — comparison, next steps, (video), logo + contact
+   ========================================================= */
+.closing{grid-template-rows:auto auto auto auto auto auto 1fr auto}
+.closing .h-xl{margin-top:9mm}
+.cmp{grid-column:1/-1;margin-top:10mm}
+.cmp .tr{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);border-top:var(--hair) solid var(--fg);padding:2.1mm 0 2.3mm;align-items:baseline}
+.cmp .tr:last-child{border-bottom:var(--rule) solid var(--fg)}
+.cmp .tr.h{border-top:var(--rule) solid var(--fg);padding:1.6mm 0}
+.cmp .k{grid-column:1/span 3;font-family:"Inter Display";font-weight:900;text-transform:uppercase;font-size:9pt}
+.cmp .a{grid-column:4/span 4;font-size:8.2pt;line-height:1.36}
+.cmp .b{grid-column:8/span 5;font-size:8.2pt;line-height:1.36;font-weight:700}
+.cmp .tr.h .a,.cmp .tr.h .b{font-weight:700}
+.cmp .tr.h .b .sq{vertical-align:.05mm}
+.next{margin-top:11mm}
+.next .lab{grid-column:1/-1;margin-bottom:3mm}
+.next .st{grid-column:span 4;border-top:var(--rule) solid var(--fg);padding-top:2.4mm}
+.next .st .t{display:flex;gap:2mm;align-items:baseline}
+.next .st .n{font-family:"Inter Display";font-weight:800;font-size:8pt;color:var(--red)}
+.next .st p{margin-top:1.4mm;font-size:8pt}
+.poc{margin-top:10mm}
+.poc .lab{grid-column:1/-1;margin-bottom:3mm}
+.poc a{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);align-items:center;border-top:var(--rule) solid var(--fg);border-bottom:var(--hair) solid var(--fg);padding:3mm 0;color:inherit;text-decoration:none}
+.poc .pl{grid-column:1/span 1;width:10mm;height:10mm;background:var(--red);position:relative}
+.poc .pl::after{content:"";position:absolute;left:3.8mm;top:2.9mm;border-left:3.4mm solid var(--bg);border-top:2.1mm solid transparent;border-bottom:2.1mm solid transparent}
+.poc .tx{grid-column:2/span 6}
+.poc .tx p{margin-top:1.2mm;font-size:8pt}
+.poc .url{grid-column:8/span 5;justify-self:end;font-size:9pt;font-weight:700}
+.contact{align-self:end;border-top:var(--thick) solid var(--fg);padding-top:7mm;margin-bottom:6mm;align-items:start}
+.contact .lg{grid-column:1/span 5}
+.contact .lg img{height:21mm;width:auto;display:block}
+.contact .lg .tagline{margin-top:5mm;font-family:"Inter Display";font-weight:900;text-transform:uppercase;font-size:13pt;line-height:1;letter-spacing:-.01em}
+.contact .info{grid-column:7/span 6;list-style:none}
+.contact .info li{display:grid;grid-template-columns:18mm 1fr;padding:1.2mm 0;border-top:var(--hair) solid var(--fg);font-size:8.2pt;line-height:1.38}
+.contact .info li:last-child{border-bottom:var(--hair) solid var(--fg)}
+.contact .info .cn{font-weight:700}
+.contact .info b{font-weight:700}
+
+/* =========================================================
+   PROJECT-SPECIFIC PAGE LAYOUTS BELOW
+   ========================================================= */
+/* cover: both lines carry an İ (dots above caps) */
+.cover .mega.dots{margin-top:7.5mm}
+.cover .mega.dots .l2{margin-top:.2em}
+.cover .pillars p{max-width:56mm}
+.cover .pillars{top:27%}
+.cover .stage .panel{top:34%}
+/* 02 problem: two columns, drawing above text */
+.p-prob{grid-template-rows:auto auto auto auto auto auto 1fr auto}
+.p-prob .h-xl{margin-top:8mm}
+.p-prob .h-xl > span + span{margin-top:.24em}
+.p-prob .lede{grid-column:1/span 8;margin-top:5mm}
+.cmpv{margin-top:7mm}
+.cmpv .cr{grid-column:span 6;border-top:var(--rule) solid var(--fg);padding-top:2.6mm}
+.cmpv .fig{position:relative;height:84mm;margin-bottom:4mm}
+.cmpv .fig.grid-bg{margin-top:2.6mm}
+.cmpv .fig img{position:absolute;inset:4mm;width:calc(100% - 8mm);height:calc(100% - 8mm);object-fit:contain}
+.cmpv .h-s{margin:2mm 0 1.8mm}
+.cmpv p{font-size:8pt;line-height:1.4;max-width:80mm}
+.p-prob .trio{margin-top:9mm}
+.p-prob .trio .pt p{font-size:8pt}
+.p-prob .trio .pt{grid-column:span 3}
+/* 03 system overview */
+.p-sys{grid-template-rows:auto auto auto auto auto auto 1fr auto}
+.p-sys .h-xl{margin-top:8mm}
+.p-sys .lede{grid-column:1/span 8;margin-top:5mm}
+.p-sys .sysfig{grid-column:1/-1;position:relative;height:122mm;margin-top:5mm}
+.p-sys .sysfig .panel{position:absolute;left:0;right:0;top:22%;bottom:0}
+.p-sys .sysfig img.fig{position:absolute;inset:0 4mm 0 4mm;width:calc(100% - 8mm);height:100%;object-fit:contain;object-position:50% 100%}
+.p-sys .sysfig svg.leaders{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.p-sys .feat5{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);column-gap:var(--gut);list-style:none;margin-top:5mm}
+.p-sys .feat5 li{border-top:var(--rule) solid var(--fg);padding-top:2mm}
+.p-sys .feat5 .t{display:flex;gap:2mm;align-items:center}
+.p-sys .feat5 b{font-family:"Inter Display";font-weight:900;text-transform:uppercase;font-size:9pt}
+.p-sys .feat5 p{font-size:7.5pt;line-height:1.38;margin-top:1.4mm}
+.p-sys .low3{margin-top:5mm;margin-bottom:6mm;align-items:end}
+.p-sys .low3 .dims{position:static;width:auto;grid-column:1/span 9;display:grid;grid-template-columns:repeat(3,1fr);column-gap:var(--gut)}
+.p-sys .low3 .dims li{border-bottom:var(--hair) solid var(--fg)}
+.p-sys .low3 .dims .v{font-size:15pt}
+.p-sys .low3 .legend{position:static;width:auto;grid-column:10/span 3}
+/* 04 how it works */
+.flow{grid-template-rows:auto auto auto auto auto auto auto auto 1fr auto}
+.flow .h-xl{margin-top:9mm}
+.flow .lede{grid-column:1/span 7;margin-top:6mm}
+.flow .step .pic{height:62mm}
+.flow .ledger-head{margin-top:11mm;align-items:end}
+.ledger-head .h-l{grid-column:1/span 4}
+.ledger-head p{grid-column:5/span 7}
+.flow .ledger .c1{grid-column:1/span 2}
+.flow .ledger .c2{grid-column:3/span 3}
+.flow .ledger .c3{grid-column:6/span 1}
+.flow .ledger .c4{grid-column:7/span 1}
+.flow .ledger .c5{grid-column:8/span 2;white-space:nowrap}
+.flow .ledger .c6{grid-column:10/span 3}
+.flow .ledger .tr.out{color:var(--red)}
+.flow .ledger .tm small{display:block;font-size:7pt;font-weight:400;margin-top:.2mm}
+/* 05 charging points */
+.p-pts{grid-template-rows:auto auto auto auto auto auto auto 1fr auto}
+.p-pts .h-xl{margin-top:8mm}
+.p-pts .lede{grid-column:1/span 8;margin-top:5mm}
+.pts4{margin-top:7mm}
+.pts4 .pt{grid-column:span 3}
+.pts4 .pic{position:relative;height:80mm}
+.pts4 .pic img{position:absolute;inset:3mm;width:calc(100% - 6mm);height:calc(100% - 6mm);object-fit:contain}
+.pts4 .cap{border-top:var(--rule) solid var(--fg);margin-top:3mm;padding-top:2.4mm}
+.pts4 .t{display:flex;gap:2mm;align-items:baseline}
+.pts4 .n{font-family:"Inter Display";font-weight:800;font-size:8pt;color:var(--red)}
+.pts4 p{margin-top:1.6mm;font-size:8pt;line-height:1.4}
+.types{margin-top:9mm;border-top:var(--thick) solid var(--fg);padding-top:4mm;align-items:start}
+.types .txt{grid-column:1/span 4}
+.types .txt p{margin-top:3mm;font-size:8pt;line-height:1.4}
+.types .figs{grid-column:5/span 8;display:grid;grid-template-columns:repeat(3,1fr);column-gap:var(--gut)}
+.types .figs .pic{position:relative;height:44mm}
+.types .figs .pic img{position:absolute;inset:2mm;width:calc(100% - 4mm);height:calc(100% - 4mm);object-fit:contain}
+.types .figs .label{margin-top:2mm;border-top:var(--hair) solid var(--fg);padding-top:1.4mm}
+.p-pts .note{margin-top:4mm}
+/* 06 app + live status */
+.p-app{grid-template-rows:auto auto auto auto auto auto auto 1fr auto}
+.p-app .h-xl{margin-top:8mm}
+.p-app .lede{grid-column:1/span 8;margin-top:5mm}
+.p-app .blk2{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);border-top:var(--rule) solid var(--fg);padding-top:3mm;margin-top:7mm;align-items:start}
+.p-app .blk2 + .blk2{margin-top:6mm}
+.p-app .blk2 .txt{grid-column:1/span 4}
+.p-app .blk2 .txt .h-l{margin:1.6mm 0 2.4mm}
+.p-app .blk2 .txt ul{list-style:none;margin-top:3mm}
+.p-app .blk2 .txt li{border-top:var(--hair) solid var(--fg);padding:1.3mm 0 1.4mm;font-size:7.5pt;line-height:1.35}
+.p-app .blk2 .txt li:last-child{border-bottom:var(--hair) solid var(--fg)}
+.p-app .blk2 .txt li b{font-weight:700}
+.p-app .scrs{grid-column:5/span 8;display:grid;grid-template-columns:repeat(3,1fr);column-gap:var(--gut)}
+.p-app .scrs .cap{margin-top:2mm;border-top:var(--hair) solid var(--fg);padding-top:1.3mm}
+.ph{position:relative;border:.5mm solid var(--fg);aspect-ratio:1/1.8;display:flex;flex-direction:column;background:var(--bg);font-size:5pt;line-height:1.25}
+.ph .tb{height:6.4mm;flex:none;display:flex;align-items:center;padding:0 2mm;background:var(--fg);color:#fff}
+.ph .tb b{font-family:"Inter Display";font-weight:900;font-size:6.4pt;text-transform:uppercase;letter-spacing:-.005em}
+.ph .bd{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 3mm}
+.ph .ttl{font-family:"Inter Display";font-weight:900;font-size:8pt;text-transform:uppercase;line-height:1.3}
+.ph .sm{font-size:4.6pt;margin-top:.8mm}
+.ph .fld{border:var(--hair) solid var(--fg);padding:1.3mm 1.4mm;margin-top:1.8mm;font-size:4.6pt}
+.ph .fld small{display:block;font-size:3.8pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.4mm}
+.ph .btn{background:var(--red);color:#fff;text-align:center;padding:1.5mm 0;margin-top:2.4mm;font-size:4.8pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.ph .card{border:var(--hair) solid var(--fg);padding:2mm 1.8mm;margin-top:2mm}
+.ph .card .nm{font-size:7pt;font-weight:700;margin-top:.6mm}
+.ph .card .on{display:inline-block;margin-top:1.6mm;background:var(--red);color:#fff;padding:.5mm 1.2mm;font-size:4.4pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.ph .chk{width:12mm;height:12mm;border:.5mm solid var(--fg);display:flex;align-items:center;justify-content:center;margin:0 auto 2.4mm}
+.ph .chk svg{width:6mm;height:6mm}
+.ph .ctr{text-align:center}
+.web{grid-column:1/span 8;border:.5mm solid var(--fg);background:var(--bg);font-size:5.6pt;line-height:1.25;font-variant-numeric:tabular-nums}
+.web .wb{display:flex;align-items:center;gap:3mm;padding:0 2.4mm;height:6.4mm;border-bottom:var(--hair) solid var(--fg)}
+.web .wb b{font-family:"Inter Display";font-weight:900;font-size:6.4pt;text-transform:uppercase;margin-right:auto}
+.web .wb span{font-size:4.6pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:1.6mm 0}
+.web .wb span.on{border-bottom:.55mm solid var(--red)}
+.web .in{padding:2.4mm}
+.web .h{font-family:"Inter Display";font-weight:900;font-size:8pt;text-transform:uppercase}
+.web .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6mm;margin-top:2mm}
+.web .kpi div{border:var(--hair) solid var(--fg);padding:1.2mm 1.6mm}
+.web .kpi span{font-size:4pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.web .kpi b{display:block;font-family:"Inter Display";font-weight:900;font-size:12pt;line-height:1;margin-top:.6mm}
+.web .kpi .bad{background:var(--red);border-color:var(--red);color:#fff}
+.web table{width:100%;border-collapse:collapse;margin-top:2.4mm}
+.web th{text-align:left;font-size:4pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:1mm .8mm;border-bottom:var(--hair) solid var(--fg)}
+.web td{padding:1.05mm .8mm;border-bottom:.15mm solid var(--fg);white-space:nowrap}
+.web .bg{display:inline-block;padding:.3mm 1mm;font-size:4.2pt;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:var(--hair) solid var(--fg)}
+.web .bg.out{background:var(--fg);color:#fff;border-color:var(--fg)}
+.web .bg.un{background:var(--red);color:#fff;border-color:var(--red)}
+.web .bat{display:inline-flex;align-items:center;gap:1mm}
+.web .bat i{display:inline-block;width:7mm;height:2mm;border:.15mm solid var(--fg);position:relative}
+.web .bat i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p);background:var(--fg)}
+.web .bat.low i::after{background:var(--red)}
+.web .bat.low{color:var(--red)}
+.p-app .blk2 .txt.r{grid-column:9/span 4}
+.p-app .note{margin-top:3mm}
+/* 07 map + reports + management */
+.p-pan{grid-template-rows:auto auto auto auto auto auto auto auto 1fr auto}
+.p-pan .h-xl{margin-top:8mm}
+.p-pan .lede{grid-column:1/span 8;margin-top:5mm}
+.p-pan .blk2{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);border-top:var(--rule) solid var(--fg);padding-top:3mm;margin-top:6mm;align-items:start}
+.p-pan .blk2 .txt{grid-column:1/span 4}
+.p-pan .blk2 .txt.r{grid-column:9/span 4}
+.p-pan .blk2 .txt .h-l{margin:1.6mm 0 2.4mm}
+.p-pan .blk2 .txt ul{list-style:none;margin-top:3mm}
+.p-pan .blk2 .txt li{border-top:var(--hair) solid var(--fg);padding:1.3mm 0 1.4mm;font-size:7.5pt;line-height:1.35}
+.p-pan .blk2 .txt li:last-child{border-bottom:var(--hair) solid var(--fg)}
+.p-pan .blk2 .txt li b{font-weight:700}
+.p-pan .web.l{grid-column:1/span 8}
+.p-pan .web.rt{grid-column:5/span 8;grid-row:1}
+.p-pan .web .map{position:relative;height:47mm;margin-top:2mm;border:var(--hair) solid var(--fg);background:var(--muted);overflow:hidden}
+.p-pan .web .map svg{position:absolute;inset:0;width:100%;height:100%}
+.p-pan .web .lg{display:flex;gap:4mm;margin-top:1.6mm;font-size:4.4pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.p-pan .web .lg i{display:inline-block;width:2mm;height:2mm;border-radius:50%;margin-right:1mm;vertical-align:-.3mm}
+.p-pan .web .lg .f{background:var(--red)}
+.p-pan .web .lg .s{border:.2mm solid var(--fg);background:#fff}
+.p-pan .web .flt{display:flex;gap:1.6mm;align-items:center;margin-top:2mm;font-size:4.6pt}
+.p-pan .web .flt .fld{border:var(--hair) solid var(--fg);padding:.9mm 1.4mm}
+.p-pan .web .flt .fld small{font-size:3.8pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-right:1mm}
+.p-pan .web .flt .b{border:var(--hair) solid var(--fg);padding:.9mm 2mm;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:4.4pt}
+.p-pan .web .flt .b.pri{background:var(--red);border-color:var(--red);color:#fff}
+.p-pan .mgmt{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);column-gap:var(--gut);margin-top:9mm}
+.p-pan .mgmt div{border-top:var(--rule) solid var(--fg);padding-top:2mm}
+.p-pan .mgmt b{display:block;font-family:"Inter Display";font-weight:900;text-transform:uppercase;font-size:9pt;margin-bottom:1mm}
+.p-pan .mgmt p{font-size:7.6pt;line-height:1.38}
+.p-pan .note{margin-top:3mm}
+
+/* 08 closing */
+.p-close{grid-template-rows:auto auto auto auto auto auto 1fr auto}
+.p-close .h-xl{margin-top:8mm}
+.p-close .cmp{margin-top:7mm}
+.p-close .cmp .tr{padding:1.7mm 0 1.9mm}
+.p-close .ben3{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);column-gap:var(--gut);margin-top:7mm}
+.p-close .ben3 div{border-top:var(--rule) solid var(--red);padding-top:2mm}
+.p-close .ben3 b{display:block;font-family:"Inter Display";font-weight:900;text-transform:uppercase;font-size:11pt;line-height:1.1;margin-bottom:1.2mm}
+.p-close .ben3 p{font-size:7.8pt;line-height:1.38}
+.p-close .next{margin-top:8mm}
+.p-close .contact .lg .tagline{line-height:1.18}
+
+</style>
+<script src="svg/system_anchors.js"></script>
+</head>
+<body>
+
+<!-- ======================= 01 COVER ======================= -->
+<section class="page cover">
+  <header class="row masthead">
+    <img class="logo" src="assets/logo_luna_black.svg" alt="Luna Group">
+    <div class="mh-a label">Depo · Lojistik<br>Perakende · Üretim<br>El terminali zimmeti</div>
+    <div class="mh-b label">Proje sunumu<br>Kasım 2026</div>
+  </header>
+  <div class="rule thick"></div>
+
+  <p class="kicker label"><span class="red">00</span><span lang="en">Luna Virtual Cabinet</span></p>
+  <h1 class="mega dots"><span class="l1">Kim aldı,</span><span class="l2 red">belli.</span></h1>
+
+  <div class="low">
+    <p class="lede">Android el terminalleri için kâğıtsız zimmet takibi. Kayıtlı kullanıcı cihazı şarjdan alır ve kendi hesabıyla giriş yapar; cihaz şarja takıldığında iade <span class="nw">kendiliğinden kaydedilir.</span></p>
+    <div class="stage">
+      <div class="panel grid-bg"></div>
+      <img src="svg/cover.svg" alt="Şarj cradle'ından alınan el terminali">
+    </div>
+    <ol class="pillars">
+      <li><span class="n">01</span><h3>Zimmet</h3><p>Cihazı kimin aldığı, giriş yapıldığı anda <span class="nw">kayda geçer.</span></p></li>
+      <li><span class="n">02</span><h3>Süre</h3><p>Alış, iade ve kullanım süresi elle yazılmadan <span class="nw">tutulur.</span></p></li>
+      <li><span class="n">03</span><h3>Konum</h3><p>Her cihazın son bilinen konumu haritada <span class="nw">görünür.</span></p></li>
+      <li><span class="n">04</span><h3>Şarj</h3><p>Pil seviyesi ve şarjdaki cihazlar panelden <span class="nw">izlenir.</span></p></li>
+    </ol>
+  </div>
+
+  <footer class="row foot label">
+    <span class="f1">Luna Bilişim</span>
+    <span class="f3">01</span>
+  </footer>
+</section>
+
+<!-- ======================= 02 PROBLEM ======================= -->
+<section class="page inner p-prob">
+  <header class="row mast label">
+    <span class="m1"><span class="num">01</span>Sorun</span>
+    <span class="m2" lang="en">Luna Virtual Cabinet</span>
+    <span class="m3">Proje sunumu</span>
+  </header>
+  <div class="rule thick"></div>
+
+  <h2 class="h-xl"><span>Kâğıtla verilir.</span><span>Takibi zorlaşır.</span></h2>
+  <p class="lede">Vardiya başında el terminalleri bir forma yazılarak dağıtılır, vardiya sonunda aynı formla toplanır. Cihazın kimde olduğu, ne zaman iade edildiği ve ne kadar kullanıldığı ancak <span class="nw">form aranınca anlaşılır.</span></p>
+
+  <div class="row cmpv">
+    <div class="cr">
+      <p class="label">Bugün · kâğıt form</p>
+      <div class="fig grid-bg"><img src="svg/cmp_paper.svg" alt="Zimmet formu, kalem ve el terminalleri"></div>
+      <h3 class="h-s">Elle yazılır, elle aranır.</h3>
+      <p>Her alışta ad, cihaz ve saat forma yazılır; iade aynı formda işaretlenir. Unutulan satır, okunmayan imza ya da kaybolan form <span class="nw">kaydı boşa çıkarır.</span></p>
+    </div>
+    <div class="cr">
+      <p class="label red"><span lang="en">Luna Virtual Cabinet</span> ile</p>
+      <div class="fig grid-bg"><img src="svg/cmp_app.svg" alt="El terminalinde kullanıcı girişi ekranı"></div>
+      <h3 class="h-s">Giriş yapılır, kayda geçer.</h3>
+      <p>Kullanıcı cihazı aldığında kendi hesabıyla giriş yapar; giriş yapılmadan terminal kullanılamaz. Cihaz şarja takılınca iade <span class="nw">kendiliğinden kaydedilir.</span></p>
+    </div>
+  </div>
+
+  <div class="row trio">
+    <div class="pt"><div class="numeral">1</div><h3 class="h-s">Kuyruk</h3><p>Vardiya başında ve sonunda her teslim form doldurularak yapılır; teslim alma ve teslim etme <span class="nw">uzun sürer.</span></p></div>
+    <div class="pt"><div class="numeral">2</div><h3 class="h-s">Kayıp</h3><p>Kaybolan cihazın en son kimde kaldığı bilinmez; bulmak için formlar <span class="nw">tek tek taranır.</span></p></div>
+    <div class="pt"><div class="numeral">3</div><h3 class="h-s">Hasar</h3><p>Hasarlı çıkan cihazı en son kimin kullandığı belirsizdir; sorumluluk belli olmayınca cihaz <span class="nw">özensiz kullanılır.</span></p></div>
+    <div class="pt"><div class="numeral">4</div><h3 class="h-s">Saklanır</h3><p>Ortak kullanılması gereken terminal, vardiya sonunda dolaba ya da çekmeceye saklanır; hep aynı kişi kullanır, cihaz havuzdan <span class="nw">eksilir.</span></p></div>
+  </div>
+
+  <footer class="row foot label">
+    <span class="f1">Luna Bilişim</span>
+    <span class="f3">02</span>
+  </footer>
+</section>
+
+<!-- ======================= 03 SYSTEM ======================= -->
+<section class="page inner p-sys">
+  <header class="row mast label">
+    <span class="m1"><span class="num">02</span>Sistem</span>
+    <span class="m2" lang="en">Luna Virtual Cabinet</span>
+    <span class="m3">Proje sunumu</span>
+  </header>
+  <div class="rule thick"></div>
+
+  <h2 class="h-xl"><span>Raftan alınır.</span><span>Panelde görünür.</span></h2>
+  <p class="lede">Terminaller mevcut şarj noktalarında durur; uygulama terminalde, sunucu şirket içinde çalışır. Hangi cihazı kimin aldığı, nerede olduğu ve şarj durumu admin panelinde, internet <span class="nw">gerekmeden görünür.</span></p>
+
+  <div class="sysfig" data-key="system">
+    <div class="panel grid-bg"></div>
+    <img class="fig" src="svg/system.svg" alt="Şarj rafı, kullanımdaki terminal, duvarda kablosuz erişim noktası, masada admin paneli, sunucu">
+    <svg class="leaders"></svg>
+    <span class="pin mk" data-anchor="rack" data-off="-7,-6">1</span>
+    <span class="pin mk in" data-anchor="tc" data-off="8,-6">2</span>
+    <span class="pin mk" data-anchor="ap" data-off="-8,-4">3</span>
+    <span class="pin mk" data-anchor="srv" data-off="7,-7">4</span>
+    <span class="pin mk" data-anchor="pc" data-off="-8,-6">5</span>
+  </div>
+
+  <ul class="feat5">
+    <li><div class="t"><span class="mk-key">1</span><b>Şarj noktası</b></div><p>Raf, kabinet, çoklu cradle ya da masa; mevcut şarj donanımı <span class="nw">kullanılır.</span></p></li>
+    <li><div class="t"><span class="mk-key in">2</span><b>El terminali</b></div><p>Android cihaz, uygulama kurulu. Giriş yapılmadan <span class="nw">kullanılamaz.</span></p></li>
+    <li><div class="t"><span class="mk-key">3</span><b>Yerel ağ</b></div><p>Terminaller kablosuz ağ üzerinden sunucuya bağlanır; internet <span class="nw">gerekmez.</span></p></li>
+    <li><div class="t"><span class="mk-key">4</span><b>Sunucu</b></div><p>Şirket içinde çalışır; kayıtlar sizin <span class="nw">sunucunuzda kalır.</span></p></li>
+    <li><div class="t"><span class="mk-key">5</span><b>Admin paneli</b></div><p>Web tarayıcıdan açılır: anlık durum, harita, raporlar <span class="nw">ve yönetim.</span></p></li>
+  </ul>
+
+  <div class="row low3">
+    <ul class="dims">
+      <li><div class="v">1<small>dk</small></div><div class="label">Terminal durumunu sunucuya bildirir</div></li>
+      <li><div class="v">2<small>dk</small></div><div class="label">Haber alınamayan cihaz «ulaşılamıyor» olur</div></li>
+      <li><div class="v" style="text-transform:uppercase">Dışarıda</div><div class="label">Şarjdan alınan terminal girişsiz kullanılamaz; panelde dışarıda görünür</div></li>
+    </ul>
+    <ul class="legend label">
+      <li><svg viewBox="0 0 34 8"><rect x="12" y=".5" width="10" height="7" fill="none" stroke="#FF3000"/></svg>Kullanımdaki cihaz</li>
+      <li><svg viewBox="0 0 34 8"><path d="M8 7Q17 -2 26 7" stroke="#FF3000" stroke-width="1" fill="none"/></svg>Kablosuz ağ</li>
+      <li><svg viewBox="0 0 34 8"><path d="M2 4H32" stroke="#000" stroke-width="2.4"/><path d="M2 4H32" stroke="#fff" stroke-width="1"/></svg>Ağ kablosu</li>
+    </ul>
+  </div>
+
+  <footer class="row foot label">
+    <span class="f1">Luna Bilişim</span>
+    <span class="f3">03</span>
+  </footer>
+</section>
+
+<!-- ======================= 04 HOW IT WORKS ======================= -->
+<section class="page inner flow">
+  <header class="row mast label">
+    <span class="m1"><span class="num">03</span>Nasıl çalışır</span>
+    <span class="m2" lang="en">Luna Virtual Cabinet</span>
+    <span class="m3">Proje sunumu</span>
+  </header>
+  <div class="rule thick"></div>
+
+  <h2 class="h-xl"><span>Al, kullan,</span><span>bırak.</span></h2>
+  <p class="lede">Kullanıcı form doldurmaz. Terminali alır, kendi hesabıyla giriş yapar, vardiya sonunda şarja takar. Zimmet, iade ve kullanım süresi bu adımlardan <span class="nw">kendiliğinden yazılır.</span></p>
+
+  <div class="row steps">
+    <div class="step">
+      <div class="pic grid-bg"><img src="svg/step1.svg" alt="Terminal cradle'dan alınıyor"></div>
+      <div class="cap">
+        <div class="t"><span class="n">01</span><span class="h-s">Al</span></div>
+        <p>Kayıtlı kullanıcı terminali şarj noktasından alır. Cihaz panelde hemen <span class="nw">dışarıda görünür.</span></p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="pic grid-bg"><img src="svg/step2.svg" alt="Terminalde giriş ekranı"></div>
+      <div class="cap">
+        <div class="t"><span class="n">02</span><span class="h-s">Giriş yap</span></div>
+        <p>Kullanıcı ID ve şifreyle giriş yapılır; giriş yapılmadan terminal kullanılamaz. Zimmet bu anda <span class="nw">kayda geçer.</span></p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="pic grid-bg"><img src="svg/step3.svg" alt="Kullanımdaki terminal durumunu bildiriyor"></div>
+      <div class="cap">
+        <div class="t"><span class="n">03</span><span class="h-s">Kullan</span></div>
+        <p>Vardiya boyunca terminal durumunu ve konumunu sunucuya bildirir; kimde olduğu panelde <span class="nw">her an görünür.</span></p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="pic grid-bg"><img src="svg/step4.svg" alt="Terminal şarja geri takılıyor"></div>
+      <div class="cap">
+        <div class="t"><span class="n">04</span><span class="h-s">Bırak</span></div>
+        <p>Terminal şarja takılınca oturum kendiliğinden kapanır; iade saati ve kullanım süresi <span class="nw">yazılır.</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="row ledger-head">
+    <h3 class="h-l">Her teslim<br>kayıtta.</h3>
+    <p>Kim, hangi cihazı, ne zaman aldı ve ne zaman bıraktı; kullanım süresi kendiliğinden hesaplanır. Kayıtlar saklanır, tarihe göre raporlanır ve <span class="nw">CSV olarak indirilir.</span></p>
+  </div>
+
+  <div class="ledger">
+    <div class="tr h label">
+      <span class="c1">Cihaz</span><span class="c2">Kullanıcı</span><span class="c3">Alış</span><span class="c4">İade</span><span class="c5">Süre</span><span class="c6">Durum</span>
+    </div>
+    <div class="tr"><span class="c1 tm">Terminal 04</span><span class="c2 tm">Ayşe Demir</span><span class="c3 tm">07:58</span><span class="c4 tm">16:12</span><span class="c5 tm">8 sa 14 dk</span><span class="c6 tm"><span class="ok"></span>Şarjda · iade</span></div>
+    <div class="tr"><span class="c1 tm">Terminal 11</span><span class="c2 tm">Mehmet Kaya</span><span class="c3 tm">08:03</span><span class="c4 tm">16:40</span><span class="c5 tm">8 sa 37 dk</span><span class="c6 tm"><span class="ok"></span>Şarjda · iade</span></div>
+    <div class="tr out"><span class="c1 tm">Terminal 07</span><span class="c2 tm">Can Yıldız</span><span class="c3 tm">08:15</span><span class="c4 tm">—</span><span class="c5 tm">—</span><span class="c6 tm"><span class="sq"></span>Dışarıda</span></div>
+    <div class="tr"><span class="c1 tm">Terminal 02</span><span class="c2 tm">Elif Şahin</span><span class="c3 tm">16:05</span><span class="c4 tm">23:58</span><span class="c5 tm">7 sa 53 dk</span><span class="c6 tm"><span class="ok"></span>Şarjda · iade</span></div>
+  </div>
+  <p class="note label">Temsilî örnektir · kullanıcı ve cihaz adları sizin kayıtlarınızdan gelir</p>
+
+  <footer class="row foot label">
+    <span class="f1">Luna Bilişim</span>
+    <span class="f3">04</span>
+  </footer>
+</section>
+
+<!-- ======================= 05 CHARGING POINTS ======================= -->
+<section class="page inner p-pts">
+  <header class="row mast label">
+    <span class="m1"><span class="num">04</span>Teslim noktaları</span>
+    <span class="m2" lang="en">Luna Virtual Cabinet</span>
+    <span class="m3">Proje sunumu</span>
+  </header>
+  <div class="rule thick"></div>
+
+  <h2 class="h-xl"><span>Rafta, dolapta,</span><span>masada.</span></h2>
+  <p class="lede"><span lang="en">Virtual Cabinet</span> bir dolap değil, yazılımdır. Terminaller bugün nerede şarj oluyorsa orada kalır. İstenirse teslim noktası belirlenir; terminal ancak o noktada şarja takıldığında <span class="nw">iade edilmiş sayılır.</span></p>
+
+  <div class="row pts4">
+    <div class="pt">
+      <div class="pic grid-bg"><img src="svg/pt_cabinet.svg" alt="Kapısı açık kabinet, raflarda cradle'lar"></div>
+      <div class="cap"><div class="t"><span class="n">01</span><span class="h-s">Kabinet</span></div>
+      <p>Kilitli dolap içinde raflar ve çoklu cradle'lar; cihazlar hem şarjda hem <span class="nw">güvende durur.</span></p></div>
+    </div>
+    <div class="pt">
+      <div class="pic grid-bg"><img src="svg/pt_rack.svg" alt="Tekerlekli açık şarj rafı"></div>
+      <div class="cap"><div class="t"><span class="n">02</span><span class="h-s">Açık raf</span></div>
+      <p>Çok sayıda terminal için tekerlekli raf; vardiya değişiminde <span class="nw">hızlı erişim.</span></p></div>
+    </div>
+    <div class="pt">
+      <div class="pic grid-bg"><img src="svg/pt_cradle.svg" alt="Beş yuvalı şarj cradle'ı"></div>
+      <div class="cap"><div class="t"><span class="n">03</span><span class="h-s">Çoklu cradle</span></div>
+      <p>Masaya ya da rafa konan çok yuvalı şarj; ekip ya da bölüm başına <span class="nw">bir sıra.</span></p></div>
+    </div>
+    <div class="pt">
+      <div class="pic grid-bg"><img src="svg/pt_desk.svg" alt="Masada tek yuvalı şarj ve kabloyla şarj olan terminal"></div>
+      <div class="cap"><div class="t"><span class="n">04</span><span class="h-s">Masa</span></div>
+      <p>Tek yuvalı şarj ya da şarj kablosu; az cihaz olan noktalar <span class="nw">için yeterli.</span></p></div>
+    </div>
+  </div>
+
+  <div class="row types">
+    <div class="txt">
+      <h3 class="h-l"><span lang="en">Android</span> olsun,<br>yeter.</h3>
+      <p>Uygulama Android işletim sistemli el terminallerine kurulur. Cihaz dokunmatik, tuşlu ya da tabanca kabzalı <span class="nw">olabilir.</span></p>
+    </div>
+    <div class="figs">
+      <div><div class="pic grid-bg"><img src="svg/ty_touch.svg" alt="Dokunmatik el terminali"></div><p class="label">Dokunmatik</p></div>
+      <div><div class="pic grid-bg"><img src="svg/ty_keys.svg" alt="Tuşlu el terminali"></div><p class="label">Tuşlu</p></div>
+      <div><div class="pic grid-bg"><img src="svg/ty_grip.svg" alt="Tabanca kabzalı el terminali"></div><p class="label">Tabanca kabzalı</p></div>
+    </div>
+  </div>
+  <p class="note label">Çizimler temsilîdir</p>
+
+  <footer class="row foot label">
+    <span class="f1">Luna Bilişim</span>
+    <span class="f3">05</span>
+  </footer>
+</section>
+
+<!-- ======================= 06 APP + LIVE STATUS ======================= -->
+<section class="page inner p-app">
+  <header class="row mast label">
+    <span class="m1"><span class="num">05</span>Uygulama</span>
+    <span class="m2" lang="en">Luna Virtual Cabinet</span>
+    <span class="m3">Proje sunumu</span>
+  </header>
+  <div class="rule thick"></div>
+
+  <h2 class="h-xl"><span>Kontrol her an</span><span>sizde.</span></h2>
+  <p class="lede">Terminaldeki uygulama yalnızca kullanıcı ID ve şifre ister; gerisini cihaz kendi yapar. Panel, her terminalin kimde olduğunu, ne zamandan beri dışarıda olduğunu ve pil seviyesini <span class="nw">anlık gösterir.</span></p>
+
+  <div class="blk2">
+    <div class="txt">
+      <p class="label red">Terminal uygulaması</p>
+      <h3 class="h-l">Giriş yap,<br>kullan, bırak.</h3>
+      <ul>
+        <li><b>Giriş zorunlu.</b> Giriş yapılmadan terminal kullanılamaz.</li>
+        <li><b>Çıkış gerekmez.</b> Şarja takılınca oturum kendiliğinden kapanır.</li>
+        <li><b>Kayıtsız cihaz.</b> Sistemde tanımlı olmayan terminal «kayıtlı değil» uyarısı verir.</li>
+      </ul>
+    </div>
+    <div class="scrs">
+      <div>
+        <div class="ph"><div class="tb"><b lang="en">Virtual Cabinet</b></div><div class="bd">
+          <div class="ttl">Giriş yap</div><div class="sm">Terminali kullanmak için giriş yapın.</div>
+          <div class="fld"><small>Kullanıcı ID</small>ademir</div>
+          <div class="fld"><small>Şifre</small>••••••••</div>
+          <div class="btn">Giriş yap</div>
+        </div></div>
+        <p class="cap label">01 · Giriş</p>
+      </div>
+      <div>
+        <div class="ph"><div class="tb"><b lang="en">Virtual Cabinet</b></div><div class="bd">
+          <div class="sm">Hoş geldiniz</div>
+          <div class="card"><div class="sm">Kullanıcı</div><div class="nm">Ayşe Demir</div><div class="sm">Terminal 04 · alış 07:58</div><span class="on">Cihaz kullanımda</span></div>
+        </div></div>
+        <p class="cap label">02 · Kullanımda</p>
+      </div>
+      <div>
+        <div class="ph"><div class="tb"><b lang="en">Virtual Cabinet</b></div><div class="bd ctr">
+          <div class="chk"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#FF3000" stroke-width="3"/></svg></div>
+          <div class="ttl">Cihazı teslim<br>ettiniz</div><div class="sm">Teşekkürler, Ayşe Demir</div>
+        </div></div>
+        <p class="cap label">03 · Şarja takıldı</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="blk2">
+    <div class="web">
+      <div class="wb"><b lang="en">Virtual Cabinet</b><span class="on">Anlık durum</span><span>Harita</span><span>Cihazlar</span><span>Kullanıcılar</span><span>Raporlar</span></div>
+      <div class="in">
+        <div class="h">Anlık durum</div>
+        <div class="kpi">
+          <div><span>Toplam cihaz</span><b>28</b></div>
+          <div><span>Şarjda / müsait</span><b>18</b></div>
+          <div><span>Dışarıda</span><b>9</b></div>
+          <div class="bad"><span>Ulaşılamıyor</span><b>1</b></div>
+        </div>
+        <table>
+          <tr><th>Seri no</th><th>Etiket</th><th>Durum</th><th>Atanan kullanıcı</th><th>Alış</th><th>Pil</th></tr>
+          <tr><td>21245B0731</td><td>Terminal 04</td><td><span class="bg out">Dışarıda</span></td><td>Ayşe Demir</td><td>07:58</td><td><span class="bat"><i style="--p:64%"></i>%64</span></td></tr><tr><td>21245B0588</td><td>Terminal 07</td><td><span class="bg out">Dışarıda</span></td><td>Can Yıldız</td><td>08:15</td><td><span class="bat"><i style="--p:38%"></i>%38</span></td></tr><tr><td>21245B0612</td><td>Terminal 11</td><td><span class="bg un">Ulaşılamıyor</span></td><td>Mehmet Kaya</td><td>08:03</td><td><span class="bat low"><i style="--p:9%"></i>%9</span></td></tr><tr><td>21245B0702</td><td>Terminal 02</td><td><span class="bg">Şarjda</span></td><td>—</td><td>—</td><td><span class="bat"><i style="--p:92%"></i>%92</span></td></tr><tr><td>21245B0655</td><td>Terminal 09</td><td><span class="bg">Şarjda</span></td><td>—</td><td>—</td><td><span class="bat"><i style="--p:100%"></i>%100</span></td></tr><tr><td>21245B0690</td><td>Terminal 13</td><td><span class="bg">Şarjda</span></td><td>—</td><td>—</td><td><span class="bat"><i style="--p:47%"></i>%47</span></td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="txt r">
+      <p class="label red">Admin paneli · anlık durum</p>
+      <h3 class="h-l">Kimde, ne<br>zamandan beri.</h3>
+      <ul>
+        <li><b>Durum.</b> Şarjda, dışarıda ya da ulaşılamıyor; liste kendiliğinden yenilenir.</li>
+        <li><b>Zimmet.</b> Dışarıdaki her cihazın kimde olduğu ve alış saati.</li>
+        <li><b>Pil.</b> Her terminalin şarj seviyesi; azalan pil kırmızı görünür.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note label">Ekranlar temsilîdir · değerler örnektir</p>
+
+  <footer class="row foot label">
+    <span class="f1">Luna Bilişim</span>
+    <span class="f3">06</span>
+  </footer>
+</section>
+
+<!-- ======================= 07 MAP + REPORTS + MANAGEMENT ======================= -->
+<section class="page inner p-pan">
+  <header class="row mast label">
+    <span class="m1"><span class="num">06</span>Admin paneli</span>
+    <span class="m2" lang="en">Luna Virtual Cabinet</span>
+    <span class="m3">Proje sunumu</span>
+  </header>
+  <div class="rule thick"></div>
+
+  <h2 class="h-xl"><span>Nerede, kimde,</span><span>kaç saat.</span></h2>
+  <p class="lede">Panelin diğer sekmeleri sorulara yanıt verir: cihaz en son nerede görüldü, kim ne zaman aldı, ne zaman bıraktı ve kaç saat kullandı. Cihaz ve kullanıcılar da <span class="nw">buradan yönetilir.</span></p>
+
+  <div class="blk2">
+    <div class="web l">
+      <div class="wb"><b lang="en">Virtual Cabinet</b><span>Anlık durum</span><span class="on">Harita</span><span>Cihazlar</span><span>Kullanıcılar</span><span>Raporlar</span></div>
+      <div class="in">
+        <div class="h">Cihaz konumları</div>
+        <div class="map">
+          <svg viewBox="0 0 200 60" preserveAspectRatio="xMidYMid slice">
+            <g fill="#fff" stroke="#000" stroke-opacity=".25" stroke-width=".3">
+              <rect x="6" y="6" width="44" height="20"/><rect x="6" y="32" width="30" height="22"/>
+              <rect x="56" y="6" width="34" height="48"/><rect x="96" y="6" width="50" height="18"/>
+              <rect x="96" y="30" width="22" height="24"/><rect x="124" y="30" width="22" height="24"/>
+              <rect x="152" y="6" width="42" height="48"/><rect x="42" y="32" width="8" height="22"/>
+            </g>
+            <g fill="none" stroke="#000" stroke-width=".9" stroke-opacity=".45">
+              <rect x="56" y="6" width="34" height="48"/><rect x="152" y="6" width="42" height="48"/>
+            </g>
+            <g font-family="Inter" font-size="3.2" font-weight="700" letter-spacing=".25" fill="#000">
+              <text x="59" y="11">DEPO A</text><text x="155" y="11">DEPO B</text><text x="99" y="11">İDARİ BİNA</text>
+            </g>
+            <g fill="#FF3000">
+              <circle cx="66" cy="22" r="1.9"/><circle cx="80" cy="34" r="1.9"/><circle cx="72" cy="46" r="1.9"/>
+              <circle cx="166" cy="20" r="1.9"/><circle cx="182" cy="40" r="1.9"/><circle cx="110" cy="20" r="1.9"/>
+            </g>
+            <g fill="#fff" stroke="#000" stroke-width=".5">
+              <circle cx="22" cy="44" r="1.9"/><circle cx="136" cy="44" r="1.9"/>
+            </g>
+            <g font-family="Inter" font-size="3" fill="#000">
+              <rect x="138.5" y="35" width="34" height="7.4" fill="#fff" stroke="#000" stroke-width=".3"/>
+              <text x="140.5" y="38.2" font-weight="700">TERMİNAL 07</text>
+              <text x="140.5" y="41.2">10:42 · eski</text>
+            </g>
+          </svg>
+        </div>
+        <div class="lg"><span><i class="f"></i>Güncel · son 30 dk</span><span><i class="s"></i>Eski · 30 dk +</span></div>
+      </div>
+    </div>
+    <div class="txt r">
+      <p class="label red">Harita</p>
+      <h3 class="h-l">Son görüldüğü<br>yer.</h3>
+      <ul>
+        <li><b>Son bilinen konum.</b> Her terminal konumunu belirli aralıklarla gönderir; haritada işaretlenir.</li>
+        <li><b>Güncel ya da eski.</b> 30 dakikadan eski konumlar ayrı gösterilir.</li>
+        <li><b>Bağlantı yokken.</b> Konumlar terminalde saklanır, ağ gelince gönderilir.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="blk2">
+    <div class="txt">
+      <p class="label red">Raporlar</p>
+      <h3 class="h-l">Kim, ne zaman,<br>kaç saat.</h3>
+      <ul>
+        <li><b>Tarih aralığı.</b> Seçilen günlerdeki bütün alış ve iadeler.</li>
+        <li><b>Kullanım süresi.</b> Her oturum için kendiliğinden hesaplanır.</li>
+        <li><b>CSV.</b> Rapor tek tıkla indirilir; Excel’de açılır.</li>
+      </ul>
+    </div>
+    <div class="web rt">
+      <div class="wb"><b lang="en">Virtual Cabinet</b><span>Anlık durum</span><span>Harita</span><span>Cihazlar</span><span>Kullanıcılar</span><span class="on">Raporlar</span></div>
+      <div class="in">
+        <div class="h">Oturum raporları</div>
+        <div class="flt"><span class="fld"><small>Başlangıç</small>17.11.2026</span><span class="fld"><small>Bitiş</small>21.11.2026</span><span class="b">Getir</span><span class="b pri">CSV indir</span></div>
+        <table>
+          <tr><th>Cihaz</th><th>Kullanıcı</th><th>Alış</th><th>İade</th><th>Süre</th><th>İade tipi</th></tr>
+          <tr><td>Terminal 04</td><td>Ayşe Demir</td><td>21.11 07:58</td><td>21.11 16:12</td><td>8 sa 14 dk</td><td>Şarj · otomatik</td></tr>
+          <tr><td>Terminal 11</td><td>Mehmet Kaya</td><td>21.11 08:03</td><td>21.11 16:40</td><td>8 sa 37 dk</td><td>Şarj · otomatik</td></tr>
+          <tr><td>Terminal 02</td><td>Elif Şahin</td><td>20.11 16:05</td><td>20.11 23:58</td><td>7 sa 53 dk</td><td>Şarj · otomatik</td></tr>
+          <tr><td>Terminal 07</td><td>Can Yıldız</td><td>20.11 08:11</td><td>20.11 16:02</td><td>7 sa 51 dk</td><td>Şarj · otomatik</td></tr>
+          <tr><td>Terminal 04</td><td>Murat Arslan</td><td>20.11 16:20</td><td>21.11 00:05</td><td>7 sa 45 dk</td><td>Şarj · otomatik</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="mgmt">
+    <div><b>Cihaz ekle</b><p>Seri numarası barkodla okutulur, etiket verilir; terminal ilk kurulumda bu seri numarasıyla eşleşir.</p></div>
+    <div><b>Kullanıcı ekle</b><p>Kullanıcı ID, ad soyad ve şifre tanımlanır; yalnızca kayıtlı kullanıcı giriş yapabilir.</p></div>
+    <div><b>Pasife al</b><p>Ayrılan kullanıcı ya da servise giden cihaz pasife alınır; geçmiş kayıtlar silinmez.</p></div>
+  </div>
+  <p class="note label">Ekranlar temsilîdir · değerler ve yerleşim örnektir</p>
+
+  <footer class="row foot label">
+    <span class="f1">Luna Bilişim</span>
+    <span class="f3">07</span>
+  </footer>
+</section>
+
+<!-- ======================= 08 CLOSING ======================= -->
+<section class="page inner closing p-close">
+  <header class="row mast label">
+    <span class="m1"><span class="num">07</span>Kapanış</span>
+    <span class="m2" lang="en">Luna Virtual Cabinet</span>
+    <span class="m3">Proje sunumu</span>
+  </header>
+  <div class="rule thick"></div>
+
+  <h2 class="h-xl"><span>Form yok.</span><span>Kayıt tam.</span></h2>
+
+  <div class="cmp">
+    <div class="tr h label"><span class="k"></span><span class="a">Bugün · kâğıt form</span><span class="b"><span class="sq"></span><span lang="en">Luna Virtual Cabinet</span></span></div>
+    <div class="tr"><span class="k">Teslim alma</span><span class="a">Forma ad, cihaz ve saat yazılır.</span><span class="b">Terminal alınır, kullanıcı giriş yapar.</span></div>
+    <div class="tr"><span class="k">Teslim etme</span><span class="a">İade aynı forma elle işlenir.</span><span class="b">Şarja takılır; iade kendiliğinden kaydedilir.</span></div>
+    <div class="tr"><span class="k">Zimmet</span><span class="a">Formu bulan bilir.</span><span class="b">Panelde, kullanıcı adıyla, anlık.</span></div>
+    <div class="tr"><span class="k">Kullanım süresi</span><span class="a">Hesaplanmaz.</span><span class="b">Her oturum için saat ve dakika olarak yazılır.</span></div>
+    <div class="tr"><span class="k">Konum</span><span class="a">Bilinmez.</span><span class="b">Son bilinen konum haritada görünür.</span></div>
+    <div class="tr"><span class="k">Şarj</span><span class="a">Cihaz elde açılınca görülür.</span><span class="b">Pil seviyesi panelden izlenir.</span></div>
+    <div class="tr"><span class="k">Saklanan cihaz</span><span class="a">Fark edilmez.</span><span class="b">İade edilmeyen terminal dışarıda görünür.</span></div>
+  </div>
+
+  <div class="ben3">
+    <div><b>Daha kısa teslim</b><p>Form, imza ve kuyruk yok; vardiya başında ve sonunda terminal <span class="nw">hızla alınır, bırakılır.</span></p></div>
+    <div><b>Daha az kayıp</b><p>Her terminalin kimde ve en son nerede olduğu bilinir; eksik cihaz <span class="nw">aynı gün fark edilir.</span></p></div>
+    <div><b>Daha az arıza</b><p>Hasarın kimdeyken oluştuğu bellidir; sorumluluk bilindiği için terminaller <span class="nw">özenle kullanılır.</span></p></div>
+  </div>
+
+  <div class="row next">
+    <div class="lab label">Sonraki adımlar · öneri</div>
+    <div class="st">
+      <div class="t"><span class="n">01</span><span class="h-s">Keşif</span></div>
+      <p>Terminal sayısı, şarj noktaları, vardiya düzeni ve ağ altyapısı birlikte incelenir.</p>
+    </div>
+    <div class="st">
+      <div class="t"><span class="n">02</span><span class="h-s">Pilot</span></div>
+      <p>Bir bölümün terminallerine uygulama kurulur; teslim alma ve iade sahada denenir.</p>
+    </div>
+    <div class="st">
+      <div class="t"><span class="n">03</span><span class="h-s">Devreye alma</span></div>
+      <p>Tüm terminallere yayılır; kullanıcılar ve cihazlar tanımlanır, yöneticiler eğitilir.</p>
+    </div>
+  </div>
+
+  <div class="row contact">
+    <div class="lg">
+      <img src="assets/logo_luna_black.svg" alt="Luna Group">
+      <div class="tagline">Kim aldı,<br><span class="red">belli.</span></div>
+    </div>
+    <ul class="info">
+      <li><span class="label">Firma</span><span class="cn">Luna Bilişim Teknolojileri San. ve Tic. A.Ş.</span></li>
+      <li><span class="label">Adres</span><span>Girne Mah. Girne Cad. No: 117-121, Omega Deniz Plaza D.17, 34852 Maltepe / İstanbul</span></li>
+      <li><span class="label">Telefon</span><span>+90 216 415 73 27 · +90 216 489 30 68<br>+90 850 600 00 02</span></li>
+      <li><span class="label">E-posta</span><span><b>info@lunabilisim.com.tr</b></span></li>
+      <li><span class="label">Web</span><span><b>www.lunabilisim.com.tr</b></span></li>
+    </ul>
+  </div>
+
+  <footer class="row foot label">
+    <span class="f1">Luna Bilişim</span>
+    <span class="f3">08</span>
+  </footer>
+</section>
+
+<script>
+// Grid textures as real vector lines (print crisp, no raster tiles).
+document.querySelectorAll('.grid-bg').forEach(el => {
+  const mm = 96 / 25.4, step = 5 * mm;
+  const w = el.offsetWidth, h = el.offsetHeight;
+  let d = '';
+  for (let x = step; x < w; x += step) d += `M${x.toFixed(2)} 0V${h}`;
+  for (let y = step; y < h; y += step) d += `M0 ${y.toFixed(2)}H${w}`;
+  el.insertAdjacentHTML('afterbegin',
+    `<svg class="tex" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path d="${d}" stroke="#000" stroke-opacity=".07" stroke-width=".5" fill="none"/></svg>`);
+});
+
+// Anchored annotations. Anchor points come from cad/draw.py (projected 3D
+// points in SVG user units, svg/<key>_anchors.js). Inside a [data-key] box:
+//   .co  — callout; a leader runs from the end of its top rule to the anchor
+//   .pin — element centred on the anchor (dimension values, letter markers)
+function drawLeaders() {
+  const mm = 96 / 25.4;
+  document.querySelectorAll('[data-key]').forEach(ov => {
+    const A = (window.ANCHORS || {})[ov.dataset.key];
+    if (!A) return;
+    const img = ov.querySelector('img.fig'), svg = ov.querySelector('svg.leaders');
+    const o = ov.getBoundingClientRect(), r = img.getBoundingClientRect();
+    // the drawing inside the <img> box (object-fit: contain + object-position)
+    const k = Math.min(r.width / A.vb[2], r.height / A.vb[3]);
+    const pos = getComputedStyle(img).objectPosition.split(' ').map(v => v.endsWith('%') ? parseFloat(v) / 100 : 0.5);
+    const ox = r.left - o.left + (r.width - A.vb[2] * k) * pos[0];
+    const oy = r.top - o.top + (r.height - A.vb[3] * k) * (pos[1] ?? 0.5);
+    const at = name => {
+      const [ax, ay] = A.pts[name];
+      return [ox + (ax - A.vb[0]) * k, oy + (ay - A.vb[1]) * k];
+    };
+    // .pin[data-off="dx,dy"] (mm): the pin sits off the anchor, a short leader joins them
+    let out = '';
+    const dot = (x, y) => `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${(0.75 * mm).toFixed(2)}" fill="#000" stroke="#fff" stroke-width="${(0.3 * mm).toFixed(2)}"/>`;
+    const seg = (x0, y0, x1, y1) => `<path d="M${x0.toFixed(2)} ${y0.toFixed(2)}L${x1.toFixed(2)} ${y1.toFixed(2)}" stroke="#000" stroke-width="${(0.25 * mm).toFixed(3)}" fill="none"/>`;
+    ov.querySelectorAll('.pin[data-anchor]').forEach(p => {
+      let [px, py] = at(p.dataset.anchor);
+      if (p.dataset.off) {
+        const [dx, dy] = p.dataset.off.split(',').map(Number);
+        out += seg(px, py, px + dx * mm, py + dy * mm) + dot(px, py);
+        px += dx * mm; py += dy * mm;
+      }
+      p.style.left = `${px}px`;
+      p.style.top = `${py}px`;
+    });
+    if (!svg) return;
+    svg.setAttribute('viewBox', `0 0 ${o.width} ${o.height}`);
+    ov.querySelectorAll('.co[data-anchor]').forEach(co => {
+      const [px, py] = at(co.dataset.anchor);
+      const c = co.getBoundingClientRect();
+      const x0 = co.classList.contains('l') ? c.right - o.left : c.left - o.left;
+      const y0 = c.top - o.top + 0.125 * mm;
+      out += seg(x0, y0, px, py) + dot(px, py);
+    });
+    svg.innerHTML = out;
+  });
+}
+window.addEventListener('load', drawLeaders);
+</script>
+</body>
+</html>
