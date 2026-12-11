@@ -154,7 +154,7 @@ class LocationService : Service() {
         if (pending.isEmpty()) return
 
         try {
-            val response = RetrofitClient.api.sendLocations(
+            val response = RetrofitClient.getApi(this@LocationService).sendLocations(
                 DeviceLocationBatchRequest(
                     serial_number = serial,
                     locations = pending.map {

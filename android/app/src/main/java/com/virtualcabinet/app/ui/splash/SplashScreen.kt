@@ -2,6 +2,8 @@ package com.virtualcabinet.app.ui.splash
 
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
@@ -41,7 +43,15 @@ fun SplashScreen(navController: NavController, viewModel: SplashViewModel = view
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF1A1A2E)),
+            .background(Color(0xFF1A1A2E))
+            .combinedClickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = {},
+                onLongClick = {
+                    navController.navigate("server_config")
+                }
+            ),
         contentAlignment = Alignment.Center
     ) {
         Column(

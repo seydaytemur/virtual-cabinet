@@ -9,7 +9,7 @@ import com.virtualcabinet.app.util.SessionManager
 
 class DeviceRepository(private val context: Context) {
 
-    private val api = RetrofitClient.api
+    private val api get() = RetrofitClient.getApi(context)
 
 
     fun getDeviceSerial(): String {
